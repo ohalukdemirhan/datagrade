@@ -1,0 +1,12 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  datagrade: datagrade.html
+  deviations: deviations.html
+  methodology: methodology.html
+  scalability: scalability.html
+last_built: 2026-12-08T00:12Z
+urls:
+  reference: https://ohalukdemirhan.github.io/datagrade/reference
+  article: https://ohalukdemirhan.github.io/datagrade/articles
