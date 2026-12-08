@@ -1,7 +1,7 @@
 Package: datagrade
 Type: Package
 Title: Data Quality Assessment on the ISO/IEC 25012 Model
-Version: 0.3.0
+Version: 0.3.1
 Authors@R: person("Omer Haluk", "Demirhan", email = "hlk01dn@gmail.com",
     role = c("aut", "cre"))
 Description: A single-call data quality assessment scoring a data set on the
@@ -37,7 +37,8 @@ Suggests:
     rmarkdown,
     readxl,
     testthat (>= 3.0.0)
-URL: https://github.com/ohalukdemirhan/datagrade
+URL: https://github.com/ohalukdemirhan/datagrade,
+    https://ohalukdemirhan.github.io/datagrade/
 BugReports: https://github.com/ohalukdemirhan/datagrade/issues
 Config/testthat/edition: 3
 VignetteBuilder: knitr

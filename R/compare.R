@@ -175,6 +175,10 @@ warn_if_incomparable <- function(old, new) {
 #' @param x A `dg_comparison` from [dg_compare()].
 #' @param ... Unused.
 #' @return `x`, invisibly.
+#' @examples
+#' new <- airquality
+#' new$Ozone[1:40] <- NA
+#' print(dg_compare(airquality, new))
 #' @export
 print.dg_comparison <- function(x, ...) {
   cli::cli_h1("Data quality comparison")

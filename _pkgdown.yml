@@ -1,0 +1,49 @@
+url: https://ohalukdemirhan.github.io/datagrade/
+template:
+  bootstrap: 5
+
+reference:
+- title: Assess and compare
+  contents:
+  - dg_assess
+  - dg_spec
+  - dg_compare
+- title: Reports
+  contents:
+  - print.dg_report
+  - summary.dg_report
+  - as.data.frame.dg_report
+  - print.dg_comparison
+- title: Plots
+  contents:
+  - dg_plots
+  - dg_save_plots
+  - theme_dg
+- title: Diagnostics
+  contents:
+  - detect_data_types
+  - check_unique_identifiers
+  - detect_duplicates
+  - validate_dates
+  - calculate_consistency_score
+  - clean_text_columns
+  - analyze_missing_data_patterns
+  - impute_missing_values
+  - detect_outliers
+  - flag_anomalies_in_relationships
+  - analyze_distribution
+  - analyze_correlation
+  - flag_redundant_columns
+  - dg_vif
+- title: Package
+  contents:
+  - datagrade-package
+
+articles:
+- title: Articles
+  navbar: ~
+  contents:
+  - datagrade
+  - methodology
+  - deviations
+  - scalability

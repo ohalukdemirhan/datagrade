@@ -15,6 +15,14 @@
 #' @param seed Seed for both the subsample and the forest.
 #' @return A list with the number of anomalies, their share, and example rows;
 #'   or `NULL` when the input has too few numeric columns.
+#' @examples
+#' \donttest{
+#' if (requireNamespace("randomForest", quietly = TRUE)) {
+#'   flagged <- flag_anomalies_in_relationships(mtcars, target = "mpg",
+#'                                              ntree = 50)
+#'   flagged$n
+#' }
+#' }
 #' @export
 flag_anomalies_in_relationships <- function(data, target = NULL,
                                             sample_size = 20000L,

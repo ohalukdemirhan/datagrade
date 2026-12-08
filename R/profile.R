@@ -133,6 +133,12 @@ parse_date_columns <- function(data, min_success = 0.9, sample_n = 5000L) {
 #' @param stale_years Dates older than this many years are counted as stale.
 #' @return A data frame with one row per date column: number of future dates,
 #'   number of stale dates, and the observed range.
+#' @examples
+#' visits <- data.frame(
+#'   id = 1:4,
+#'   visit = as.Date(c("2024-03-01", "1990-06-15", "2099-01-01", NA))
+#' )
+#' validate_dates(visits)
 #' @export
 validate_dates <- function(data, stale_years = 10) {
   cols <- date_cols(data)
@@ -163,6 +169,10 @@ validate_dates <- function(data, stale_years = 10) {
 #'
 #' @param data A data frame.
 #' @return A character vector of candidate key columns, possibly empty.
+#' @examples
+#' orders <- data.frame(order_id = sprintf("A%03d", 1:50),
+#'                      amount = round(runif(50, 5, 100), 2))
+#' check_unique_identifiers(orders)
 #' @export
 check_unique_identifiers <- function(data) {
   types <- detect_data_types(data)
@@ -179,6 +189,10 @@ check_unique_identifiers <- function(data) {
 #' @param columns Optional subset of columns defining a duplicate.
 #' @param max_examples Number of example rows to retain.
 #' @return A list with `n` (count), `rate` (share of rows) and `examples`.
+#' @examples
+#' dupes <- rbind(mtcars, mtcars[1:3, ])
+#' detect_duplicates(dupes)$n
+#' detect_duplicates(mtcars, columns = c("cyl", "gear"))$rate
 #' @export
 detect_duplicates <- function(data, columns = NULL, max_examples = 5L) {
   target <- if (is.null(columns)) data else data[, columns, drop = FALSE]

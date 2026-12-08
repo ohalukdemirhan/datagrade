@@ -1,3 +1,18 @@
+# datagrade 0.3.1
+
+## Documentation
+
+* Every exported function and method now has a runnable example, including the
+  print, summary and `as.data.frame()` methods, `validate_dates()`,
+  `detect_duplicates()`, `check_unique_identifiers()`,
+  `flag_anomalies_in_relationships()` and `theme_dg()`.
+* A pkgdown reference site: <https://ohalukdemirhan.github.io/datagrade/>.
+
+## Internal
+
+* `dg_assess()` records step timings in a local environment instead of with the
+  global assignment operator.
+
 # datagrade 0.3.0
 
 ## New

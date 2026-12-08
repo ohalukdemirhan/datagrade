@@ -30,6 +30,7 @@ package deviates from the dissertation, the deviation is recorded in
 Useful links:
 \itemize{
   \item \url{https://github.com/ohalukdemirhan/datagrade}
+  \item \url{https://ohalukdemirhan.github.io/datagrade/}
   \item Report bugs at \url{https://github.com/ohalukdemirhan/datagrade/issues}
 }
 

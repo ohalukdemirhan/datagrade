@@ -15,3 +15,9 @@ A [ggplot2::theme()] object.
 \description{
 Grid and axes are deliberately low-contrast so the marks carry the reading.
 }
+\examples{
+library(ggplot2)
+ggplot(mtcars, aes(wt, mpg)) +
+  geom_point() +
+  theme_dg()
+}

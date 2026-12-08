@@ -22,6 +22,11 @@ dg_palette <- list(
 #'
 #' @param base_size Base font size in points.
 #' @return A [ggplot2::theme()] object.
+#' @examples
+#' library(ggplot2)
+#' ggplot(mtcars, aes(wt, mpg)) +
+#'   geom_point() +
+#'   theme_dg()
 #' @export
 theme_dg <- function(base_size = 12) {
   ggplot2::theme_minimal(base_size = base_size) +

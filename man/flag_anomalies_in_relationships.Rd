@@ -39,3 +39,12 @@ data, so cost is bounded by `sample_size` rather than by the input size.
 \details{
 Requires the suggested \pkg{randomForest} package.
 }
+\examples{
+\donttest{
+if (requireNamespace("randomForest", quietly = TRUE)) {
+  flagged <- flag_anomalies_in_relationships(mtcars, target = "mpg",
+                                             ntree = 50)
+  flagged$n
+}
+}
+}

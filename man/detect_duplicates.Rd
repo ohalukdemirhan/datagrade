@@ -21,3 +21,8 @@ Returns a count and a small sample rather than the full set of duplicated
 rows. On a data set with millions of near-identical rows, materialising
 every duplicate can be larger than the input itself.
 }
+\examples{
+dupes <- rbind(mtcars, mtcars[1:3, ])
+detect_duplicates(dupes)$n
+detect_duplicates(mtcars, columns = c("cyl", "gear"))$rate
+}

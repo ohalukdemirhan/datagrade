@@ -3,6 +3,9 @@
 #' @param x A `dg_report`.
 #' @param ... Unused.
 #' @return `x`, invisibly.
+#' @examples
+#' report <- dg_assess(iris, verbose = FALSE)
+#' print(report)
 #' @export
 print.dg_report <- function(x, ...) {
   cli::cli_h1("Data quality report")
@@ -92,6 +95,11 @@ print.dg_report <- function(x, ...) {
 #' @param ... Unused.
 #' @return A list of data frames: `scores`, `measures`, `columns`,
 #'   `redundant_pairs` and `distribution`.
+#' @examples
+#' report <- dg_assess(airquality, verbose = FALSE)
+#' tables <- summary(report)
+#' tables$scores
+#' head(tables$columns)
 #' @export
 summary.dg_report <- function(object, ...) {
   scores <- data.frame(
@@ -151,6 +159,10 @@ print.summary.dg_report <- function(x, ...) {
 #' @param optional Passed to [base::as.data.frame()].
 #' @param ... Unused.
 #' @return A one-row data frame.
+#' @examples
+#' reports <- lapply(list(iris = iris, airquality = airquality),
+#'                   dg_assess, verbose = FALSE)
+#' do.call(rbind, lapply(reports, as.data.frame))
 #' @export
 as.data.frame.dg_report <- function(x, row.names = NULL, optional = FALSE, ...) {
   data.frame(

@@ -97,10 +97,11 @@ dg_assess <- function(data = NULL, path = NULL,
   # Existing weight vectors keep working.
   names(weights)[names(weights) == "timeliness"] <- "currentness"
   started <- Sys.time()
-  timings <- c()
+  clock <- new.env(parent = emptyenv())
+  clock$timings <- c()
   step <- function(label, expr) {
     t0 <- Sys.time()
-    on.exit(timings[[label]] <<- as.numeric(difftime(Sys.time(), t0, units = "secs")))
+    on.exit(clock$timings[[label]] <- as.numeric(difftime(Sys.time(), t0, units = "secs")))
     expr
   }
 
@@ -239,7 +240,7 @@ dg_assess <- function(data = NULL, path = NULL,
       plot_data = build_plot_data(analysis, missing, redundancy, distribution,
                                   sample_size, seed),
       data = if (keep_data) imputed else NULL,
-      timings = timings,
+      timings = clock$timings,
       elapsed = as.numeric(difftime(Sys.time(), started, units = "secs"))
     ),
     class = "dg_report")

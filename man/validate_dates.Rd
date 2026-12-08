@@ -18,3 +18,10 @@ A data frame with one row per date column: number of future dates,
 \description{
 Check date columns for impossible and stale values
 }
+\examples{
+visits <- data.frame(
+  id = 1:4,
+  visit = as.Date(c("2024-03-01", "1990-06-15", "2099-01-01", NA))
+)
+validate_dates(visits)
+}

@@ -21,3 +21,8 @@ A one-row data frame.
 \description{
 Convenient for assessing many files and stacking the results.
 }
+\examples{
+reports <- lapply(list(iris = iris, airquality = airquality),
+                  dg_assess, verbose = FALSE)
+do.call(rbind, lapply(reports, as.data.frame))
+}

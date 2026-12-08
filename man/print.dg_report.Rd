@@ -17,3 +17,7 @@
 \description{
 Print a quality report
 }
+\examples{
+report <- dg_assess(iris, verbose = FALSE)
+print(report)
+}

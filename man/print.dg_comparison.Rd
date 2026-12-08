@@ -17,3 +17,8 @@
 \description{
 Print a comparison of two deliveries
 }
+\examples{
+new <- airquality
+new$Ozone[1:40] <- NA
+print(dg_compare(airquality, new))
+}

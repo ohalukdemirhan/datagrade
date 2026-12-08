@@ -13,3 +13,5 @@
 ^cran-comments\.md$
 ^paper$
 ^CONTRIBUTING\.md$
+^_pkgdown\.yml$
+^pkgdown$

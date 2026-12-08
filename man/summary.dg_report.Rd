@@ -18,3 +18,9 @@ A list of data frames: `scores`, `measures`, `columns`,
 \description{
 Tabular summary of a quality report
 }
+\examples{
+report <- dg_assess(airquality, verbose = FALSE)
+tables <- summary(report)
+tables$scores
+head(tables$columns)
+}
