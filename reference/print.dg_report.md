@@ -32,7 +32,7 @@ print(report)
 #> ── Data quality report ─────────────────────────────────────────────────────────
 #> Source: in-memory data frame
 #> Size: 150 rows x 5 columns
-#> Elapsed: 0.02s
+#> Elapsed: 0.01s
 #> 
 #> ── ISO/IEC 25012 characteristics ──
 #> 

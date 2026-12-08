@@ -44,6 +44,6 @@ do.call(rbind, lapply(reports, as.data.frame))
 #> iris                NA          NA 0.81250    0.9983333                     5
 #> airquality          NA          NA 0.91939    0.9977117                     3
 #>            n_missing n_duplicates n_outliers n_redundant_pairs elapsed_seconds
-#> iris               0            1          1                 3      0.01962066
-#> airquality        44            0          2                 2      0.01770496
+#> iris               0            1          1                 3      0.01376462
+#> airquality        44            0          2                 2      0.01159954
 ```
