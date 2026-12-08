@@ -1,6 +1,6 @@
 #' Summarise missing-data patterns
 #'
-#' @param data A data frame.
+#' @inheritParams detect_outliers
 #' @param high_threshold Share of missing values above which a column or row is
 #'   flagged as heavily incomplete.
 #' @return A list with a per-column summary data frame, the names of heavily
@@ -12,8 +12,9 @@
 analyze_missing_data_patterns <- function(data, high_threshold = 0.3) {
   n <- nrow(data)
   if (length(data) == 0L || n == 0L) {
-    return(list(columns = data.frame(column = character(0), n_missing = integer(0),
-                                     rate = numeric(0), stringsAsFactors = FALSE),
+    empty <- data.frame(column = character(0), n_missing = integer(0),
+                        rate = numeric(0), stringsAsFactors = FALSE)
+    return(list(columns = empty,
                 high_missing_columns = character(0),
                 n_high_missing_rows = 0L, n_complete_rows = 0L))
   }
@@ -25,7 +26,8 @@ analyze_missing_data_patterns <- function(data, high_threshold = 0.3) {
   rate <- n_missing / n
   row_missing <- rowSums(na_matrix)
   list(
-    columns = data.frame(column = names(data), n_missing = as.integer(n_missing),
+    columns = data.frame(column = names(data),
+                         n_missing = as.integer(n_missing),
                          rate = as.numeric(rate), row.names = NULL,
                          stringsAsFactors = FALSE),
     high_missing_columns = names(data)[rate > high_threshold],
@@ -51,7 +53,7 @@ impute_column <- function(column, method) {
 
 #' Impute missing numeric values
 #'
-#' @param data A data frame.
+#' @inheritParams detect_outliers
 #' @param method One of `"mean"`, `"median"` or `"none"`.
 #' @param group_by Optional column name. When supplied, imputation is performed
 #'   within each level of that column, falling back to the overall statistic for

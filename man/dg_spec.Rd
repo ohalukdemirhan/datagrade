@@ -50,9 +50,9 @@ Drives accuracy range (`RAN_EXAC`). This is the *declared* interval ISO
 requires, as distinct from the interval [dg_assess()] derives from the data
 for its non-ISO `plausibility` measure.}
 
-\item{reference}{A data frame holding known-correct values, and `reference_key`
-the column(s) joining it to the assessed data. Drives semantic accuracy
-(`EXAC_SEMAN`).}
+\item{reference}{A data frame holding known-correct values, and
+`reference_key` the column(s) joining it to the assessed data. Drives
+semantic accuracy (`EXAC_SEMAN`).}
 
 \item{reference_key}{Character vector of join columns for `reference`.}
 

@@ -10,7 +10,8 @@
 print.dg_report <- function(x, ...) {
   cli::cli_h1("Data quality report")
   cli::cli_text("{.strong Source:} {x$source}")
-  cli::cli_text("{.strong Size:} {.val {x$n_row}} rows x {.val {x$n_col}} columns")
+  cli::cli_text(
+    "{.strong Size:} {.val {x$n_row}} rows x {.val {x$n_col}} columns")
   cli::cli_text("{.strong Elapsed:} {round(x$elapsed, 2)}s")
 
   cli::cli_h2("ISO/IEC 25012 characteristics")
@@ -25,74 +26,105 @@ print.dg_report <- function(x, ...) {
     } else {
       # The band name is printed next to every score, so the reading never
       # depends on a colour alone.
-      cli::cli_li("{.field {nm}}: {.strong {sprintf('%.3f', score)}} ({as_pct(score)}%) - {score_band(score)} ({of})")
+      cli::cli_li(paste(
+        "{.field {nm}}: {.strong {sprintf('%.3f', score)}}",
+        "({as_pct(score)}%) - {score_band(score)} ({of})"))
     }
   }
   if (!is.na(x$overall)) {
     cli::cli_text("")
-    cli::cli_text("{.strong Overall: {sprintf('%.3f', x$overall)} ({as_pct(x$overall)}%) - {score_band(x$overall)}}")
+    cli::cli_text(paste(
+      "{.strong Overall: {sprintf('%.3f', x$overall)}",
+      "({as_pct(x$overall)}%) - {score_band(x$overall)}}"))
   }
   if (!is.na(x$plausibility)) {
     cli::cli_text("")
-    cli::cli_text("{.emph Not ISO:} plausibility {sprintf('%.3f', x$plausibility)} ({as_pct(x$plausibility)}%) - outliers against a derived interval, excluded from the overall score.")
+    cli::cli_text(paste(
+      "{.emph Not ISO:} plausibility {sprintf('%.3f', x$plausibility)}",
+      "({as_pct(x$plausibility)}%) - outliers against a derived interval,",
+      "excluded from the overall score."))
   }
   n_na <- sum(!x$measures$applicable)
   if (n_na > 0L) {
     cli::cli_text("")
     cli::cli_alert_info(
-      "{.val {n_na}} of {.val {nrow(x$measures)}} measures need a declared expectation. See {.code report$measures} and {.fn dg_spec}.")
+      paste("{.val {n_na}} of {.val {nrow(x$measures)}} measures need a",
+            "declared expectation. See {.code report$measures} and",
+            "{.fn dg_spec}."))
   }
 
   cli::cli_h2("Findings")
   n_missing <- sum(x$missing$columns$n_missing)
-  cli::cli_li("Missing values: {.val {n_missing}} across {.val {sum(x$missing$columns$n_missing > 0)}} column{?s}")
+  n_cols_missing <- sum(x$missing$columns$n_missing > 0)
+  cli::cli_li(paste("Missing values: {.val {n_missing}} across",
+                    "{.val {n_cols_missing}} column{?s}"))
   if (length(x$missing$high_missing_columns)) {
-    cli::cli_li("Heavily incomplete columns: {.field {x$missing$high_missing_columns}}")
+    cli::cli_li(
+      "Heavily incomplete columns: {.field {x$missing$high_missing_columns}}")
   }
   if (!is.null(x$duplicates)) {
-    cli::cli_li("Duplicate rows: {.val {x$duplicates$n}} ({sprintf('%.2f', x$duplicates$rate * 100)}%)")
+    dup_pct <- sprintf("%.2f", x$duplicates$rate * 100)
+    cli::cli_li("Duplicate rows: {.val {x$duplicates$n}} ({dup_pct}%)")
   }
-  cli::cli_li("Outliers ({x$settings$outlier_method}): {.val {x$outliers$total}} of {.val {sum(x$outliers$by_column$n_tested)}} numeric values")
+  n_tested <- sum(x$outliers$by_column$n_tested)
+  cli::cli_li(paste("Outliers ({x$settings$outlier_method}):",
+                    "{.val {x$outliers$total}} of {.val {n_tested}}",
+                    "numeric values"))
   if (length(x$identifiers)) {
-    cli::cli_li("Identifier column{?s} (excluded from statistics): {.field {x$identifiers}}")
+    cli::cli_li(paste("Identifier column{?s} (excluded from statistics):",
+                      "{.field {x$identifiers}}"))
   } else {
     cli::cli_li("No identifier column detected")
   }
   if (nrow(x$redundancy$pairs)) {
     top <- x$redundancy$pairs[1L, ]
-    cli::cli_li("Redundant pairs above |r| > {x$settings$correlation_threshold}: {.val {nrow(x$redundancy$pairs)}} (strongest {.field {top$column_1}}~{.field {top$column_2}} at {sprintf('%.2f', top$correlation)})")
+    cli::cli_li(paste(
+      "Redundant pairs above |r| > {x$settings$correlation_threshold}:",
+      "{.val {nrow(x$redundancy$pairs)}} (strongest",
+      "{.field {top$column_1}}~{.field {top$column_2}} at",
+      "{sprintf('%.2f', top$correlation)})"))
     cli::cli_li("Suggested to drop: {.field {x$redundancy$columns}}")
   } else {
     cli::cli_li("No redundant column pairs")
   }
   if (length(x$consistency$inflated)) {
-    cli::cli_li("VIF above {x$settings$vif_threshold}: {.field {x$consistency$inflated}}")
+    cli::cli_li(paste("VIF above {x$settings$vif_threshold}:",
+                      "{.field {x$consistency$inflated}}"))
   }
   if (!is.null(x$unparsed_dates) && nrow(x$unparsed_dates)) {
     for (i in seq_len(nrow(x$unparsed_dates))) {
       u <- x$unparsed_dates[i, ]
-      cli::cli_li("Dates in another format: {.val {u$n}} in {.field {u$column}} (e.g. {u$examples}), counted against format consistency")
+      cli::cli_li(paste(
+        "Dates in another format: {.val {u$n}} in {.field {u$column}}",
+        "(e.g. {u$examples}), counted against format consistency"))
     }
   }
   if (nrow(x$dates)) {
-    cli::cli_li("Date columns: {.val {nrow(x$dates)}}, future dates {.val {sum(x$dates$n_future)}}, stale {.val {sum(x$dates$n_stale)}}")
+    cli::cli_li(paste(
+      "Date columns: {.val {nrow(x$dates)}},",
+      "future dates {.val {sum(x$dates$n_future)}},",
+      "stale {.val {sum(x$dates$n_stale)}}"))
   }
   non_normal <- x$distribution$column[!x$distribution$normal]
   if (length(non_normal)) {
-    cli::cli_li("Non-normal columns (Shapiro-Wilk p < 0.05): {.field {non_normal}}")
+    cli::cli_li(
+      "Non-normal columns (Shapiro-Wilk p < 0.05): {.field {non_normal}}")
   }
   if (!is.null(x$anomalies)) {
-    cli::cli_li("Relationship anomalies: {.val {x$anomalies$n}} rows ({sprintf('%.2f', x$anomalies$rate * 100)}%)")
+    anomaly_pct <- sprintf("%.2f", x$anomalies$rate * 100)
+    cli::cli_li(paste("Relationship anomalies: {.val {x$anomalies$n}} rows",
+                      "({anomaly_pct}%)"))
   }
   cli::cli_text("")
-  cli::cli_alert_info("{.code summary()} for tables, {.code dg_plots()} for figures.")
+  cli::cli_alert_info(
+    "{.code summary()} for tables, {.code dg_plots()} for figures.")
   invisible(x)
 }
 
 #' Tabular summary of a quality report
 #'
 #' @param object A `dg_report`.
-#' @param ... Unused.
+#' @inheritParams print.dg_report
 #' @return A list of data frames: `scores`, `measures`, `columns`,
 #'   `redundant_pairs` and `distribution`.
 #' @examples
@@ -137,8 +169,8 @@ print.summary.dg_report <- function(x, ...) {
   cli::cli_h2("Characteristics")
   print(x$scores, row.names = FALSE)
   cli::cli_h2("Measures")
-  print(x$measures[, c("code", "property", "characteristic", "value", "a", "b")],
-        row.names = FALSE)
+  shown <- c("code", "property", "characteristic", "value", "a", "b")
+  print(x$measures[, shown], row.names = FALSE)
   cli::cli_h2("Columns")
   print(x$columns, row.names = FALSE)
   if (nrow(x$redundant_pairs)) {
@@ -154,17 +186,17 @@ print.summary.dg_report <- function(x, ...) {
 #'
 #' Convenient for assessing many files and stacking the results.
 #'
-#' @param x A `dg_report`.
+#' @inheritParams print.dg_report
 #' @param row.names Passed to [base::as.data.frame()].
 #' @param optional Passed to [base::as.data.frame()].
-#' @param ... Unused.
 #' @return A one-row data frame.
 #' @examples
 #' reports <- lapply(list(iris = iris, airquality = airquality),
 #'                   dg_assess, verbose = FALSE)
 #' do.call(rbind, lapply(reports, as.data.frame))
 #' @export
-as.data.frame.dg_report <- function(x, row.names = NULL, optional = FALSE, ...) {
+as.data.frame.dg_report <- function(x, row.names = NULL, optional = FALSE,
+                                    ...) {
   data.frame(
     source = x$source, rows = x$n_row, columns = x$n_col,
     accuracy = x$scores[["accuracy"]],

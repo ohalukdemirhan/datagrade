@@ -61,8 +61,12 @@ has_discernible_format <- function(sigs, values) {
 # present here and against format consistency instead.
 missing_cells <- function(data, cols, unparsed = list()) {
   m <- vapply(data[cols], is.na, logical(nrow(data)))
-  if (!is.matrix(m)) m <- matrix(m, nrow = nrow(data), dimnames = list(NULL, cols))
-  for (nm in intersect(names(unparsed), cols)) m[unparsed[[nm]]$rows, nm] <- FALSE
+  if (!is.matrix(m)) {
+    m <- matrix(m, nrow = nrow(data), dimnames = list(NULL, cols))
+  }
+  for (nm in intersect(names(unparsed), cols)) {
+    m[unparsed[[nm]]$rows, nm] <- FALSE
+  }
   m
 }
 
@@ -101,9 +105,13 @@ m_comp_fich <- function(data, spec) {
 m_fal_comp_fich <- function(data, spec) {
   cols <- intersect(spec$required %||% names(data), chr_cols(data))
   if (length(cols) == 0L || length(spec$null_equivalents) == 0L) {
-    return(measure("FAL_COMP_FICH", "False completeness of file", "completeness",
-                   note = if (length(cols) == 0L) "no text columns to inspect"
-                   else "null-equivalent list is empty"))
+    note <- if (length(cols) == 0L) {
+      "no text columns to inspect"
+    } else {
+      "null-equivalent list is empty"
+    }
+    return(measure("FAL_COMP_FICH", "False completeness of file",
+                   "completeness", note = note))
   }
   counts <- vapply(data[cols], function(col) {
     present <- !is.na(col)
@@ -247,7 +255,7 @@ m_cons_form <- function(data, spec, unparsed = list()) {
   }
   measure("CONS_FORM", "Format consistency", "consistency", a = a, b = b,
           note = if (length(skipped))
-            paste("free-text columns excluded:", paste(skipped, collapse = ", ")))
+            paste("free-text columns excluded:", toString(skipped)))
 }
 
 m_int_ref <- function(data, spec) {
@@ -278,7 +286,8 @@ m_cons_seman <- function(data, spec) {
   a <- 0; b <- 0; failed <- character(0)
   for (nm in names(spec$rules)) {
     result <- tryCatch(
-      eval(spec$rules[[nm]][[2L]], envir = data, enclos = environment(spec$rules[[nm]])),
+      eval(spec$rules[[nm]][[2L]], envir = data,
+           enclos = environment(spec$rules[[nm]])),
       error = function(e) e)
     # A rule naming a column the data does not have is a specification error,
     # not a data failure, so it is excluded from the denominator and reported.
@@ -292,7 +301,7 @@ m_cons_seman <- function(data, spec) {
   }
   measure("CONS_SEMAN", "Semantic consistency", "consistency", a = a, b = b,
           note = if (length(failed))
-            paste("rules that could not be evaluated:", paste(failed, collapse = ", ")))
+            paste("rules that could not be evaluated:", toString(failed)))
 }
 
 # ----------------------------------------------------------------- credibility
@@ -302,7 +311,8 @@ m_cred_val_dat <- function(data, spec) {
   cols <- intersect(cols, names(data))
   if (length(cols) == 0L) {
     return(measure("CRED_VAL_DAT", "Data values credibility", "credibility",
-                   note = "needs spec$credible_ranges or spec$credible_domains"))
+                   note = paste("needs spec$credible_ranges",
+                                "or spec$credible_domains")))
   }
   a <- 0; b <- 0
   for (nm in cols) {
@@ -319,7 +329,8 @@ m_cred_val_dat <- function(data, spec) {
     }
     a <- a + sum(ok); b <- b + length(vals)
   }
-  measure("CRED_VAL_DAT", "Data values credibility", "credibility", a = a, b = b)
+  measure("CRED_VAL_DAT", "Data values credibility", "credibility",
+          a = a, b = b)
 }
 
 m_cred_fuen <- function(data, spec) {

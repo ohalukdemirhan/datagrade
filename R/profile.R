@@ -9,7 +9,7 @@
 #' branch unreachable: a character key matched `is.character()` and returned
 #' `"Text"` first.
 #'
-#' @param data A data frame.
+#' @inheritParams detect_outliers
 #' @param categorical_max Columns with at most this many distinct values are
 #'   reported as `"Categorical"` rather than `"Text"`.
 #' @return A named character vector, one entry per column, with values
@@ -60,7 +60,7 @@ detect_data_types <- function(data, categorical_max = 20L) {
 #' every date separator and every `@` in an e-mail address. Assessment is a
 #' diagnosis, not a treatment, so nothing here is destructive by default.
 #'
-#' @param data A data frame.
+#' @inheritParams detect_outliers
 #' @param lowercase Fold to lower case.
 #' @param strip_punctuation Remove characters that are neither alphanumeric nor
 #'   whitespace. Unicode letters and digits are preserved.
@@ -129,7 +129,7 @@ parse_date_columns <- function(data, min_success = 0.9, sample_n = 5000L) {
 
 #' Check date columns for impossible and stale values
 #'
-#' @param data A data frame.
+#' @inheritParams detect_outliers
 #' @param stale_years Dates older than this many years are counted as stale.
 #' @return A data frame with one row per date column: number of future dates,
 #'   number of stale dates, and the observed range.
@@ -167,7 +167,7 @@ validate_dates <- function(data, stale_years = 10) {
 
 #' Identify columns that could serve as a unique key
 #'
-#' @param data A data frame.
+#' @inheritParams detect_outliers
 #' @return A character vector of candidate key columns, possibly empty.
 #' @examples
 #' orders <- data.frame(order_id = sprintf("A%03d", 1:50),
@@ -185,7 +185,7 @@ check_unique_identifiers <- function(data) {
 #' rows. On a data set with millions of near-identical rows, materialising
 #' every duplicate can be larger than the input itself.
 #'
-#' @param data A data frame.
+#' @inheritParams detect_outliers
 #' @param columns Optional subset of columns defining a duplicate.
 #' @param max_examples Number of example rows to retain.
 #' @return A list with `n` (count), `rate` (share of rows) and `examples`.

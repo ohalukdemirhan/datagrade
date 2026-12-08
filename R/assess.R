@@ -91,17 +91,22 @@ dg_assess <- function(data = NULL, path = NULL,
   imputation_method <- match.arg(imputation_method)
   if (is.null(spec)) spec <- dg_spec()
   if (!inherits(spec, "dg_spec")) {
-    cli::cli_abort("{.arg spec} must come from {.fn dg_spec}, not {.cls {class(spec)[1]}}.")
+    cli::cli_abort(paste(
+      "{.arg spec} must come from {.fn dg_spec},",
+      "not {.cls {class(spec)[1]}}."))
   }
   # `timeliness` was the dissertation's name for what ISO calls currentness.
   # Existing weight vectors keep working.
   names(weights)[names(weights) == "timeliness"] <- "currentness"
   started <- Sys.time()
   clock <- new.env(parent = emptyenv())
-  clock$timings <- c()
+  clock$timings <- NULL
   step <- function(label, expr) {
     t0 <- Sys.time()
-    on.exit(clock$timings[[label]] <- as.numeric(difftime(Sys.time(), t0, units = "secs")))
+    on.exit({
+      elapsed <- difftime(Sys.time(), t0, units = "secs")
+      clock$timings[[label]] <- as.numeric(elapsed)
+    })
     expr
   }
 
@@ -126,12 +131,14 @@ dg_assess <- function(data = NULL, path = NULL,
     attr(data, "dg_unparsed_dates") <- NULL
     if (length(parsed_dates)) {
       say(verbose, cli::cli_alert_success,
-          "Parsed {.val {length(parsed_dates)}} column{?s} as dates: {.field {parsed_dates}}")
+          paste("Parsed {.val {length(parsed_dates)}} column{?s} as dates:",
+                "{.field {parsed_dates}}"))
     }
   }
   if (clean_text) {
-    data <- step("clean_text",
-                 clean_text_columns(data, strip_punctuation = strip_punctuation))
+    data <- step(
+      "clean_text",
+      clean_text_columns(data, strip_punctuation = strip_punctuation))
   }
 
   types <- step("types", detect_data_types(data))
@@ -166,8 +173,8 @@ dg_assess <- function(data = NULL, path = NULL,
 
   say(verbose, cli::cli_alert_info, "Detecting outliers...")
   # Outliers are measured on observed values, not imputed ones. Mean imputation
-  # adds mass at the centre and shrinks the standard deviation, which mechanically
-  # suppresses the very z-scores this step is looking for.
+  # adds mass at the centre and shrinks the standard deviation, which
+  # mechanically suppresses the very z-scores this step is looking for.
   outliers <- step("outliers",
                    detect_outliers(analysis, method = outlier_method,
                                    category_column = category_column))
@@ -182,16 +189,19 @@ dg_assess <- function(data = NULL, path = NULL,
                      flag_redundant_columns(imputed, correlation_threshold))
   consistency <- step("consistency",
                       calculate_consistency_score(imputed, vif_threshold))
-  correlation <- step("correlation", analyze_correlation(imputed, category_column))
+  correlation <- step("correlation",
+                      analyze_correlation(imputed, category_column))
 
   say(verbose, cli::cli_alert_info, "Assessing distributions...")
-  distribution <- step("distribution",
-                       analyze_distribution(analysis, sample_size = 5000L, seed = seed))
+  distribution <- step(
+    "distribution",
+    analyze_distribution(analysis, sample_size = 5000L, seed = seed))
 
   anomalies <- if (anomaly_detection) {
     say(verbose, cli::cli_alert_info, "Fitting anomaly model...")
     step("anomalies",
-         flag_anomalies_in_relationships(imputed, sample_size = sample_size, seed = seed))
+         flag_anomalies_in_relationships(imputed, sample_size = sample_size,
+                                         seed = seed))
   } else NULL
 
   say(verbose, cli::cli_alert_info, "Measuring the ISO/IEC 25012 properties...")
@@ -264,7 +274,7 @@ unparsed_table <- function(unparsed) {
   data.frame(
     column = names(unparsed),
     n = vapply(unparsed, function(u) length(u$rows), integer(1L)),
-    examples = vapply(unparsed, function(u) paste(u$examples, collapse = ", "),
+    examples = vapply(unparsed, function(u) toString(u$examples),
                       character(1L)),
     stringsAsFactors = FALSE, row.names = NULL)
 }
@@ -272,7 +282,9 @@ unparsed_table <- function(unparsed) {
 dg_read <- function(data, path, verbose = TRUE) {
   if (!is.null(data)) {
     if (!is.data.frame(data)) {
-      cli::cli_abort("{.arg data} must be a data frame, not {.cls {class(data)[1]}}.")
+      cli::cli_abort(paste(
+        "{.arg data} must be a data frame,",
+        "not {.cls {class(data)[1]}}."))
     }
     return(as.data.frame(data, stringsAsFactors = FALSE))
   }

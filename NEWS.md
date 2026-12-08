@@ -1,3 +1,11 @@
+# datagrade (development version)
+
+* Code and tests follow the rOpenSci goodpractice checks: lines stay within
+  80 characters, tests use `expect_identical()` where no tolerance is needed,
+  and shared argument documentation is inherited instead of repeated.
+* Removed an unused internal helper.
+* Added the maintainer's ORCID iD.
+
 # datagrade 0.3.1
 
 ## Documentation

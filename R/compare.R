@@ -67,16 +67,14 @@ dg_compare <- function(old, new, spec = NULL, tolerance = 0.01, ...) {
     warn_if_incomparable(old, new)
     r_old <- old
     r_new <- new
-  } else if (!any(is_report)) {
-    if (!is.data.frame(old) || !is.data.frame(new)) {
-      cli::cli_abort(
-        "{.arg old} and {.arg new} must both be data frames or both be {.cls dg_report} objects.")
+  } else {
+    if (any(is_report) || !is.data.frame(old) || !is.data.frame(new)) {
+      cli::cli_abort(paste(
+        "{.arg old} and {.arg new} must both be data frames",
+        "or both be {.cls dg_report} objects."))
     }
     r_old <- dg_assess(old, spec = spec, verbose = FALSE, ...)
     r_new <- dg_assess(new, spec = spec, verbose = FALSE, ...)
-  } else {
-    cli::cli_abort(
-      "{.arg old} and {.arg new} must both be data frames or both be {.cls dg_report} objects.")
   }
 
   measures <- data.frame(
@@ -119,7 +117,8 @@ dg_compare <- function(old, new, spec = NULL, tolerance = 0.01, ...) {
     stringsAsFactors = FALSE)
   # Missingness is a rate where lower is better, the opposite of a score.
   missing <- add_change(missing, tolerance, higher_is_better = FALSE)
-  missing <- missing[order(-abs(missing$change), missing$column), , drop = FALSE]
+  by_change <- order(-abs(missing$change), missing$column)
+  missing <- missing[by_change, , drop = FALSE]
   rownames(missing) <- NULL
 
   duplicates <- if (!is.null(r_old$duplicates) && !is.null(r_new$duplicates)) {
@@ -146,19 +145,25 @@ dg_compare <- function(old, new, spec = NULL, tolerance = 0.01, ...) {
 # Adds `change` and `status` to a frame with numeric `old` and `new` columns.
 add_change <- function(df, tolerance, higher_is_better = TRUE) {
   df$change <- df$new - df$old
-  better <- if (higher_is_better) df$change > tolerance else df$change < -tolerance
-  worse <- if (higher_is_better) df$change < -tolerance else df$change > tolerance
-  df$status <- ifelse(is.na(df$old) & is.na(df$new), "not applicable",
-               ifelse(is.na(df$old), "gained",
-               ifelse(is.na(df$new), "lost",
-               ifelse(better, "improved",
-               ifelse(worse, "declined", "unchanged")))))
+  rise <- df$change > tolerance
+  fall <- df$change < -tolerance
+  better <- if (higher_is_better) rise else fall
+  worse <- if (higher_is_better) fall else rise
+  status <- rep("unchanged", nrow(df))
+  status[worse %in% TRUE] <- "declined"
+  status[better %in% TRUE] <- "improved"
+  status[is.na(df$new)] <- "lost"
+  status[is.na(df$old)] <- "gained"
+  status[is.na(df$old) & is.na(df$new)] <- "not applicable"
+  df$status <- status
   df
 }
 
 warn_if_incomparable <- function(old, new) {
   differs <- character(0)
-  if (!identical(unclass(old$spec), unclass(new$spec))) differs <- c(differs, "specification")
+  if (!identical(unclass(old$spec), unclass(new$spec))) {
+    differs <- c(differs, "specification")
+  }
   if (!identical(old$settings[names(old$settings) != "sample_size"],
                  new$settings[names(new$settings) != "sample_size"])) {
     differs <- c(differs, "settings")
@@ -166,14 +171,16 @@ warn_if_incomparable <- function(old, new) {
   if (length(differs)) {
     cli::cli_warn(c(
       "The two reports were produced with different {differs}.",
-      "i" = "Score changes may reflect the yardstick rather than the data. Pass data frames to compare under one {.fn dg_spec}."))
+      "i" = paste(
+        "Score changes may reflect the yardstick rather than the data.",
+        "Pass data frames to compare under one {.fn dg_spec}.")))
   }
 }
 
 #' Print a comparison of two deliveries
 #'
 #' @param x A `dg_comparison` from [dg_compare()].
-#' @param ... Unused.
+#' @inheritParams print.dg_report
 #' @return `x`, invisibly.
 #' @examples
 #' new <- airquality
@@ -182,7 +189,8 @@ warn_if_incomparable <- function(old, new) {
 #' @export
 print.dg_comparison <- function(x, ...) {
   cli::cli_h1("Data quality comparison")
-  cli::cli_text("{.strong Rows:} {.val {x$rows[['old']]}} -> {.val {x$rows[['new']]}}")
+  cli::cli_text(
+    "{.strong Rows:} {.val {x$rows[['old']]}} -> {.val {x$rows[['new']]}}")
   fmt <- function(v) ifelse(is.na(v), "n/a", sprintf("%.3f", v))
   arrow <- function(row) {
     sprintf("%s -> %s (%s)", fmt(row$old), fmt(row$new), row$status)
@@ -195,30 +203,41 @@ print.dg_comparison <- function(x, ...) {
   cli::cli_text("")
   cli::cli_text("{.strong Overall:} {arrow(x$overall)}")
 
-  moved <- x$measures[x$measures$status %in% c("declined", "improved", "lost", "gained"), ,
-                      drop = FALSE]
+  status_order <- c("declined", "lost", "gained", "improved")
+  moved <- x$measures[x$measures$status %in% status_order, , drop = FALSE]
   cli::cli_h2("Measures that changed")
   if (nrow(moved)) {
-    moved <- moved[order(match(moved$status, c("declined", "lost", "gained", "improved"))), ]
+    moved <- moved[order(match(moved$status, status_order)), ]
     for (i in seq_len(nrow(moved))) {
-      cli::cli_li("{.code {moved$code[i]}} {moved$property[i]}: {arrow(moved[i, ])}")
+      cli::cli_li(
+        "{.code {moved$code[i]}} {moved$property[i]}: {arrow(moved[i, ])}")
     }
   } else {
     cli::cli_text("None beyond the tolerance of {x$tolerance}.")
   }
 
   cli::cli_h2("What changed in the data")
-  if (length(x$schema$added)) cli::cli_li("Columns added: {.field {x$schema$added}}")
-  if (length(x$schema$removed)) cli::cli_li("Columns removed: {.field {x$schema$removed}}")
+  if (length(x$schema$added)) {
+    cli::cli_li("Columns added: {.field {x$schema$added}}")
+  }
+  if (length(x$schema$removed)) {
+    cli::cli_li("Columns removed: {.field {x$schema$removed}}")
+  }
   if (nrow(x$schema$retyped)) {
-    cli::cli_li("Type changed: {.field {paste0(x$schema$retyped$column, ' (', x$schema$retyped$old, ' -> ', x$schema$retyped$new, ')')}}")
+    rt <- x$schema$retyped
+    retyped <- paste0(rt$column, " (", rt$old, " -> ", rt$new, ")")
+    cli::cli_li("Type changed: {.field {retyped}}")
   }
   worse <- x$missing[x$missing$status == "declined", , drop = FALSE]
   if (nrow(worse)) {
-    cli::cli_li("More missing values in: {.field {paste0(worse$column, ' (', as_pct(worse$old), '% -> ', as_pct(worse$new), '%)')}}")
+    more <- paste0(worse$column, " (", as_pct(worse$old), "% -> ",
+                   as_pct(worse$new), "%)")
+    cli::cli_li("More missing values in: {.field {more}}")
   }
   if (!is.null(x$duplicates) && x$duplicates$status != "unchanged") {
-    cli::cli_li("Duplicate rate: {sprintf('%.2f%% -> %.2f%%', x$duplicates$old * 100, x$duplicates$new * 100)} ({x$duplicates$status})")
+    rate <- sprintf("%.2f%% -> %.2f%%", x$duplicates$old * 100,
+                    x$duplicates$new * 100)
+    cli::cli_li("Duplicate rate: {rate} ({x$duplicates$status})")
   }
   if (!length(x$schema$added) && !length(x$schema$removed) &&
       !nrow(x$schema$retyped) && !nrow(worse) &&
@@ -233,6 +252,7 @@ print.dg_comparison <- function(x, ...) {
 #' @param row.names,optional Unused; present for compatibility with the
 #'   generic.
 #' @export
-as.data.frame.dg_comparison <- function(x, row.names = NULL, optional = FALSE, ...) {
+as.data.frame.dg_comparison <- function(x, row.names = NULL, optional = FALSE,
+                                        ...) {
   x$measures
 }

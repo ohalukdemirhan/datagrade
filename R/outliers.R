@@ -41,10 +41,10 @@ detect_outliers <- function(data, numeric_columns = NULL,
   cols <- numeric_columns %||% numeric_cols(data)
   cols <- setdiff(cols, category_column)
   if (length(cols) == 0L) {
-    return(list(total = 0L, rate = 0,
-                by_column = data.frame(column = character(0), n_outliers = integer(0),
-                                       n_tested = integer(0), rate = numeric(0),
-                                       stringsAsFactors = FALSE)))
+    empty <- data.frame(column = character(0), n_outliers = integer(0),
+                        n_tested = integer(0), rate = numeric(0),
+                        stringsAsFactors = FALSE)
+    return(list(total = 0L, rate = 0, by_column = empty))
   }
   groups <- if (!is.null(category_column) && category_column %in% names(data)) {
     split(seq_len(nrow(data)), data[[category_column]], drop = TRUE)
@@ -54,7 +54,9 @@ detect_outliers <- function(data, numeric_columns = NULL,
   rows <- lapply(cols, function(col) {
     x <- data[[col]]
     n_out <- 0L
-    for (idx in groups) n_out <- n_out + sum(outlier_flags(x[idx], method, threshold))
+    for (idx in groups) {
+      n_out <- n_out + sum(outlier_flags(x[idx], method, threshold))
+    }
     tested <- sum(is.finite(x))
     data.frame(column = col, n_outliers = as.integer(n_out),
                n_tested = as.integer(tested),
@@ -64,7 +66,11 @@ detect_outliers <- function(data, numeric_columns = NULL,
   by_column <- do.call(rbind, rows)
   total_tested <- sum(by_column$n_tested)
   list(total = sum(by_column$n_outliers),
-       rate = if (total_tested > 0L) sum(by_column$n_outliers) / total_tested else 0,
+       rate = if (total_tested > 0L) {
+         sum(by_column$n_outliers) / total_tested
+       } else {
+         0
+       },
        by_column = by_column)
 }
 

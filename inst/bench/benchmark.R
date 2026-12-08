@@ -17,9 +17,12 @@ suppressPackageStartupMessages({
 set.seed(1)
 
 grow <- function(base, target_rows) {
-  if (target_rows <= nrow(base)) return(base[seq_len(target_rows), , drop = FALSE])
+  if (target_rows <= nrow(base)) {
+    return(base[seq_len(target_rows), , drop = FALSE])
+  }
   reps <- ceiling(target_rows / nrow(base))
-  out <- base[rep(seq_len(nrow(base)), reps)[seq_len(target_rows)], , drop = FALSE]
+  rows <- rep(seq_len(nrow(base)), reps)[seq_len(target_rows)]
+  out <- base[rows, , drop = FALSE]
   # Jitter the numeric columns so the replicas are not literal copies, which
   # would make duplicate detection and the correlation structure degenerate.
   for (col in names(out)[vapply(out, is.numeric, logical(1))]) {
@@ -31,7 +34,9 @@ grow <- function(base, target_rows) {
 
 timed <- function(expr) {
   gc(verbose = FALSE)
-  t <- system.time(value <- force(expr))
+  t <- system.time({
+    value <- force(expr)
+  })
   list(value = value, seconds = unname(t[["elapsed"]]),
        peak_mb = round(sum(gc(verbose = FALSE)[, "used"] *
                            c(8, 56)[seq_len(2)]) / 1e6, 1))

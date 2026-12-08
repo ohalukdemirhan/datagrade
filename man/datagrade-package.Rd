@@ -22,9 +22,10 @@ one they report as not applicable rather than being approximated.
 
 The scoring framework implements the methodology of Demirhan, O. H. (2024),
 *Assessing Data Quality Management Issues in Open-Sourced Data Sets with
-Statistical Methodology*, MSc dissertation, University of Greenwich. Where the
-package deviates from the dissertation, the deviation is recorded in
-`NEWS.md` and in the "Deviations from the dissertation" section of the README.
+Statistical Methodology*, MSc dissertation, University of Greenwich. Where
+the package deviates from the dissertation, the deviation is recorded in
+`NEWS.md` and in the "Deviations from the dissertation" section of the
+README.
 }
 \seealso{
 Useful links:
@@ -36,11 +37,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Omer Haluk Demirhan \email{hlk01dn@gmail.com}
+\strong{Maintainer}: Omer Haluk Demirhan \email{hlk01dn@gmail.com} (\href{https://orcid.org/0009-0006-6188-8682}{ORCID})
 
 Authors:
 \itemize{
-  \item Omer Haluk Demirhan \email{hlk01dn@gmail.com}
+  \item Omer Haluk Demirhan \email{hlk01dn@gmail.com} (\href{https://orcid.org/0009-0006-6188-8682}{ORCID})
 }
 
 }

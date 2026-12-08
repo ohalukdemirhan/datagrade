@@ -28,9 +28,9 @@
 #'   Drives accuracy range (`RAN_EXAC`). This is the *declared* interval ISO
 #'   requires, as distinct from the interval [dg_assess()] derives from the data
 #'   for its non-ISO `plausibility` measure.
-#' @param reference A data frame holding known-correct values, and `reference_key`
-#'   the column(s) joining it to the assessed data. Drives semantic accuracy
-#'   (`EXAC_SEMAN`).
+#' @param reference A data frame holding known-correct values, and
+#'   `reference_key` the column(s) joining it to the assessed data. Drives
+#'   semantic accuracy (`EXAC_SEMAN`).
 #' @param reference_key Character vector of join columns for `reference`.
 #' @param foreign_keys Named list mapping a column in the data to the permitted
 #'   value set it must draw from — either a vector of values, or a
@@ -94,7 +94,7 @@ dg_spec <- function(required = NULL,
                     as_of = Sys.Date()) {
   named_list <- function(x, arg) {
     if (is.null(x)) return(NULL)
-    if (!is.list(x) || is.null(names(x)) || any(!nzchar(names(x)))) {
+    if (!is.list(x) || is.null(names(x)) || !all(nzchar(names(x)))) {
       cli::cli_abort("{.arg {arg}} must be a named list, one entry per column.")
     }
     x
@@ -106,7 +106,8 @@ dg_spec <- function(required = NULL,
                               !anyNA(r) && r[1L] <= r[2L], logical(1L))]
     if (length(bad)) {
       cli::cli_abort(c(
-        "Every entry of {.arg {arg}} must be {.code c(min, max)} with {.code min <= max}.",
+        paste("Every entry of {.arg {arg}} must be {.code c(min, max)}",
+              "with {.code min <= max}."),
         x = "Offending: {.field {bad}}"))
     }
     x
@@ -116,7 +117,8 @@ dg_spec <- function(required = NULL,
     if (is.null(x)) return(NULL)
     for (nm in names(x)) {
       if (!is.character(x[[nm]]) || length(x[[nm]]) != 1L) {
-        cli::cli_abort("{.arg {arg}}${.field {nm}} must be a single regular expression.")
+        cli::cli_abort(paste("{.arg {arg}}${.field {nm}} must be a single",
+                             "regular expression."))
       }
       # Fail here, with the column name, rather than inside a vapply() over
       # millions of values where the message would name neither. The compile
@@ -124,13 +126,15 @@ dg_spec <- function(required = NULL,
       # worth surfacing.
       tryCatch(suppressWarnings(grepl(x[[nm]], "", perl = TRUE)),
                error = function(e) cli::cli_abort(
-                 "{.arg {arg}}${.field {nm}} is not a valid regular expression: {conditionMessage(e)}"))
+                 paste("{.arg {arg}}${.field {nm}} is not a valid regular",
+                       "expression: {conditionMessage(e)}")))
     }
     x
   }
 
   if (!is.null(required) && !is.character(required)) {
-    cli::cli_abort("{.arg required} must be a character vector of column names.")
+    cli::cli_abort(
+      "{.arg required} must be a character vector of column names.")
   }
   if (!is.null(expected_records) &&
       (!is.numeric(expected_records) || length(expected_records) != 1L ||
@@ -139,14 +143,17 @@ dg_spec <- function(required = NULL,
   }
   if (!is.null(reference)) {
     if (!is.data.frame(reference)) {
-      cli::cli_abort("{.arg reference} must be a data frame of known-correct values.")
+      cli::cli_abort(
+        "{.arg reference} must be a data frame of known-correct values.")
     }
     if (is.null(reference_key) || !is.character(reference_key)) {
-      cli::cli_abort("{.arg reference_key} must name the columns joining {.arg reference} to the data.")
+      cli::cli_abort(paste("{.arg reference_key} must name the columns",
+                           "joining {.arg reference} to the data."))
     }
     missing_key <- setdiff(reference_key, names(reference))
     if (length(missing_key)) {
-      cli::cli_abort("{.arg reference} has no column{?s} {.field {missing_key}}.")
+      cli::cli_abort(
+        "{.arg reference} has no column{?s} {.field {missing_key}}.")
     }
   }
   rules <- named_list(rules, "rules")
@@ -166,7 +173,8 @@ dg_spec <- function(required = NULL,
     if (is.null(x)) return(NULL)
     if (inherits(x, "difftime")) return(as.numeric(x, units = "days"))
     if (!is.numeric(x) || length(x) != 1L || is.na(x) || x <= 0) {
-      cli::cli_abort("{.arg {arg}} must be a positive number of days or a {.cls difftime}.")
+      cli::cli_abort(paste("{.arg {arg}} must be a positive number of days",
+                           "or a {.cls difftime}."))
     }
     as.numeric(x)
   }
@@ -217,7 +225,7 @@ print.dg_spec <- function(x, ...) {
     "ranges"            = names(x$ranges),
     "reference source"  = if (!is.null(x$reference))
       sprintf("%s rows keyed on %s", nrow(x$reference),
-              paste(x$reference_key, collapse = ", ")),
+              toString(x$reference_key)),
     "foreign keys"      = names(x$foreign_keys),
     "rules"             = names(x$rules),
     "formats"           = names(x$formats),
@@ -228,16 +236,18 @@ print.dg_spec <- function(x, ...) {
     "update interval"   = if (!is.null(x$update_interval))
       sprintf("%s days", x$update_interval)
   )
-  declared <- declared[!vapply(declared, function(v) is.null(v) || length(v) == 0L,
-                               logical(1L))]
+  is_empty <- function(v) is.null(v) || length(v) == 0L
+  declared <- declared[!vapply(declared, is_empty, logical(1L))]
   if (length(declared) == 0L) {
-    cli::cli_alert_info("Nothing declared. Only the zero-configuration measures will be computed.")
+    cli::cli_alert_info(paste("Nothing declared. Only the zero-configuration",
+                              "measures will be computed."))
   } else {
     for (nm in names(declared)) {
       cli::cli_li("{.strong {nm}}: {.val {declared[[nm]]}}")
     }
   }
   cli::cli_text("")
-  cli::cli_alert_info("Maximum record age {.val {x$max_age}} days, assessed as of {.val {format(x$as_of)}}.")
+  cli::cli_alert_info(paste("Maximum record age {.val {x$max_age}} days,",
+                            "assessed as of {.val {format(x$as_of)}}."))
   invisible(x)
 }

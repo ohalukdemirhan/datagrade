@@ -1,4 +1,5 @@
-#' @keywords internal
+#' Default for NULL
+#' @noRd
 `%||%` <- function(x, y) if (is.null(x)) y else x
 
 # Vectorised, allocation-free column predicate. vapply() is used throughout in

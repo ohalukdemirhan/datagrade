@@ -5,7 +5,7 @@
 #' summaries, a correlation matrix — so the plot objects never carry the raw
 #' observations and rendering cost does not grow with the number of rows.
 #'
-#' @param x A `dg_report`.
+#' @inheritParams print.dg_report
 #' @param which Names of the figures to build. Defaults to all available.
 #' @return A named list of ggplot objects: `scores`, `missing`, `correlation`,
 #'   `outliers`, `distribution`.
@@ -17,8 +17,9 @@
 dg_plots <- function(x, which = NULL) {
   stopifnot(inherits(x, "dg_report"))
   builders <- list(
-    scores = plot_scores, missing = plot_missing, correlation = plot_correlation,
-    outliers = plot_outliers, distribution = plot_distribution)
+    scores = plot_scores, missing = plot_missing,
+    correlation = plot_correlation, outliers = plot_outliers,
+    distribution = plot_distribution)
   if (!is.null(which)) builders <- builders[intersect(which, names(builders))]
   out <- lapply(builders, function(f) f(x))
   out[!vapply(out, is.null, logical(1L))]
@@ -26,7 +27,7 @@ dg_plots <- function(x, which = NULL) {
 
 #' @rdname dg_plots
 #' @param y Unused.
-#' @param ... Unused.
+#' @inheritParams print.dg_report
 #' @export
 plot.dg_report <- function(x, y, ...) {
   figures <- dg_plots(x)
@@ -58,7 +59,9 @@ plot_scores <- function(x) {
     ggplot2::scale_x_continuous(limits = c(0, 1.25), breaks = seq(0, 1, 0.2),
                                 expand = c(0, 0)) +
     ggplot2::labs(title = "Quality scores by characteristic",
-                  subtitle = sprintf("%s | ISO/IEC 25012 inherent characteristics, %s of %s measures applicable",
+                  subtitle = sprintf(paste("%s | ISO/IEC 25012 inherent",
+                                           "characteristics, %s of %s",
+                                           "measures applicable"),
                                      x$source, sum(x$measures$applicable),
                                      nrow(x$measures)),
                   x = "Score (ratio, 0-1)", y = NULL) +
@@ -129,7 +132,8 @@ plot_correlation <- function(x) {
     ggplot2::coord_fixed() +
     ggplot2::labs(
       title = "Correlation between numeric columns",
-      subtitle = sprintf("Labelled where |r| > %.2f | %s redundant pair%s found",
+      subtitle = sprintf(
+        "Labelled where |r| > %.2f | %s redundant pair%s found",
                          thr, nrow(x$redundancy$pairs),
                          if (nrow(x$redundancy$pairs) == 1L) "" else "s"),
       x = NULL, y = NULL) +
@@ -147,8 +151,9 @@ plot_outliers <- function(x) {
 
   p <- ggplot2::ggplot(stats_df, ggplot2::aes(x = .data$column)) +
     ggplot2::geom_boxplot(
-      ggplot2::aes(ymin = .data$ymin, lower = .data$lower, middle = .data$middle,
-                   upper = .data$upper, ymax = .data$ymax),
+      ggplot2::aes(ymin = .data$ymin, lower = .data$lower,
+                   middle = .data$middle, upper = .data$upper,
+                   ymax = .data$ymax),
       stat = "identity", width = 0.5,
       fill = dg_palette$sequential[2L],
       colour = dg_palette$sequential[6L], linewidth = 0.5)
@@ -163,9 +168,11 @@ plot_outliers <- function(x) {
   p +
     ggplot2::facet_wrap(~ .data$column, scales = "free", ncol = 3) +
     ggplot2::labs(
-      title = sprintf("Outliers by column (%s method)", x$settings$outlier_method),
-      subtitle = sprintf("%s flagged values | red points are the flagged observations",
-                         x$outliers$total),
+      title = sprintf("Outliers by column (%s method)",
+                      x$settings$outlier_method),
+      subtitle = sprintf(
+        "%s flagged values | red points are the flagged observations",
+        x$outliers$total),
       x = NULL, y = NULL) +
     theme_dg() +
     ggplot2::theme(axis.text.x = ggplot2::element_blank(),
@@ -186,18 +193,20 @@ plot_distribution <- function(x) {
                       fill = dg_palette$sequential[4L]) +
     ggplot2::facet_wrap(~ .data$column, scales = "free", ncol = 3,
                         labeller = ggplot2::as_labeller(labels)) +
-    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0, 0.08))) +
+    ggplot2::scale_y_continuous(
+      expand = ggplot2::expansion(mult = c(0, 0.08))) +
     ggplot2::labs(
       title = "Distribution of numeric columns",
-      subtitle = sprintf("Excess kurtosis: 0 is normal | %s of %s columns pass Shapiro-Wilk",
-                         sum(dist$normal, na.rm = TRUE), nrow(dist)),
+      subtitle = sprintf(
+        "Excess kurtosis: 0 is normal | %s of %s columns pass Shapiro-Wilk",
+        sum(dist$normal, na.rm = TRUE), nrow(dist)),
       x = NULL, y = "Count") +
     theme_dg()
 }
 
 #' Save every report figure to a directory
 #'
-#' @param x A `dg_report`.
+#' @inheritParams print.dg_report
 #' @param dir Output directory, created if needed. There is no default, so
 #'   nothing is written unless a path is given.
 #' @param width,height,dpi Passed to [ggplot2::ggsave()].
@@ -218,7 +227,8 @@ dg_save_plots <- function(x, dir, width = 9, height = 5.5,
     path <- file.path(dir, sprintf("%s.%s", nm, device))
     h <- if (nm %in% c("outliers", "distribution")) height * 1.25 else height
     suppressWarnings(ggplot2::ggsave(path, figures[[nm]], width = width,
-                                     height = h, dpi = dpi, bg = dg_palette$surface))
+                                     height = h, dpi = dpi,
+                                     bg = dg_palette$surface))
     path
   }, character(1L))
   invisible(paths)

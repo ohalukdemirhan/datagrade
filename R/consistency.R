@@ -44,7 +44,7 @@ dg_vif <- function(data) {
 
 #' Consistency score from multicollinearity
 #'
-#' @param data A data frame.
+#' @inheritParams detect_outliers
 #' @param vif_threshold VIF above which a column counts as inconsistent.
 #' @return A list with the score as a ratio in `[0, 1]`, the VIF vector, and the
 #'   names of the offending columns.
@@ -68,7 +68,7 @@ calculate_consistency_score <- function(data, vif_threshold = 5) {
 
 #' Flag redundant columns by pairwise correlation
 #'
-#' @param data A data frame.
+#' @inheritParams detect_outliers
 #' @param correlation_threshold Absolute correlation above which a pair is
 #'   considered redundant.
 #' @return A list with the correlation matrix, a data frame of offending pairs,
@@ -108,14 +108,15 @@ flag_redundant_columns <- function(data, correlation_threshold = 0.5) {
     counts <- sort(table(c(live$column_1, live$column_2)), decreasing = TRUE)
     worst <- names(counts)[1L]
     drop <- c(drop, worst)
-    live <- live[live$column_1 != worst & live$column_2 != worst, , drop = FALSE]
+    keep <- live$column_1 != worst & live$column_2 != worst
+    live <- live[keep, , drop = FALSE]
   }
   list(matrix = cm, pairs = pairs, columns = drop)
 }
 
 #' Correlation matrix, optionally per category
 #'
-#' @param data A data frame.
+#' @inheritParams detect_outliers
 #' @param category_column Optional grouping column.
 #' @return A list with the overall correlation matrix and, if requested, one
 #'   matrix per group.
@@ -124,13 +125,16 @@ flag_redundant_columns <- function(data, correlation_threshold = 0.5) {
 #' @export
 analyze_correlation <- function(data, category_column = NULL) {
   m <- numeric_matrix(data)
-  overall <- if (ncol(m) >= 2L) stats::cor(m, use = "pairwise.complete.obs") else NULL
+  pairwise_cor <- function(x) {
+    if (ncol(x) >= 2L) stats::cor(x, use = "pairwise.complete.obs") else NULL
+  }
+  overall <- pairwise_cor(m)
   by_group <- NULL
   if (!is.null(category_column) && category_column %in% names(data)) {
     groups <- split(seq_len(nrow(data)), data[[category_column]], drop = TRUE)
     by_group <- lapply(groups, function(idx) {
       sub <- numeric_matrix(data[idx, , drop = FALSE])
-      if (ncol(sub) >= 2L) stats::cor(sub, use = "pairwise.complete.obs") else NULL
+      pairwise_cor(sub)
     })
   }
   list(overall = overall, by_group = by_group)

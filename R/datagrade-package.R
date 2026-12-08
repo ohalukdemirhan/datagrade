@@ -15,9 +15,10 @@
 #'
 #' The scoring framework implements the methodology of Demirhan, O. H. (2024),
 #' *Assessing Data Quality Management Issues in Open-Sourced Data Sets with
-#' Statistical Methodology*, MSc dissertation, University of Greenwich. Where the
-#' package deviates from the dissertation, the deviation is recorded in
-#' `NEWS.md` and in the "Deviations from the dissertation" section of the README.
+#' Statistical Methodology*, MSc dissertation, University of Greenwich. Where
+#' the package deviates from the dissertation, the deviation is recorded in
+#' `NEWS.md` and in the "Deviations from the dissertation" section of the
+#' README.
 #'
 #' @keywords internal
 #' @importFrom ggplot2 .data

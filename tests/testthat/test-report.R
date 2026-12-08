@@ -7,7 +7,7 @@ test_that("dg_assess returns a structured object, not console text", {
                c("accuracy", "completeness", "consistency", "credibility",
                  "currentness"))
   expect_s3_class(report$measures, "data.frame")
-  expect_equal(nrow(report$measures), 15L)
+  expect_identical(nrow(report$measures), 15L)
   expect_type(report$overall, "double")
   expect_s3_class(report$distribution, "data.frame")
   expect_s3_class(report$outliers$by_column, "data.frame")
@@ -17,7 +17,7 @@ test_that("the data argument works, as the dissertation documented", {
   # Documented in three places but implemented nowhere: only `path` existed.
   expect_no_error(dg_assess(data = mtcars, verbose = FALSE))
   from_frame <- dg_assess(data = iris, verbose = FALSE)
-  expect_equal(from_frame$n_row, nrow(iris))
+  expect_identical(from_frame$n_row, nrow(iris))
 })
 
 test_that("path and data give the same scores for the same table", {
@@ -26,32 +26,33 @@ test_that("path and data give the same scores for the same table", {
   write.csv(mtcars, tmp, row.names = FALSE)
   from_path <- dg_assess(path = tmp, verbose = FALSE)
   from_data <- dg_assess(data = read.csv(tmp), verbose = FALSE)
-  expect_equal(from_path$scores, from_data$scores)
+  expect_identical(from_path$scores, from_data$scores)
 })
 
 test_that("data_quality_assessment is kept as an alias", {
-  expect_equal(data_quality_assessment(iris, verbose = FALSE)$scores,
+  expect_identical(data_quality_assessment(iris, verbose = FALSE)$scores,
                dg_assess(iris, verbose = FALSE)$scores)
 })
 
-test_that("summary returns tables and as.data.frame returns one stackable row", {
+test_that("summary returns tables, as.data.frame one stackable row", {
   report <- dg_assess(iris, verbose = FALSE)
   s <- summary(report)
   expect_s3_class(s$scores, "data.frame")
-  expect_equal(nrow(s$scores), 6L)          # five characteristics plus overall
-  expect_equal(nrow(s$measures), 15L)
-  expect_equal(nrow(s$columns), ncol(iris))
+  # Five characteristics plus overall.
+  expect_identical(nrow(s$scores), 6L)
+  expect_identical(nrow(s$measures), 15L)
+  expect_identical(nrow(s$columns), ncol(iris))
 
   row <- as.data.frame(report)
-  expect_equal(nrow(row), 1L)
+  expect_identical(nrow(row), 1L)
   expect_true(all(c("accuracy", "completeness", "consistency", "credibility",
                     "currentness", "overall", "plausibility", "rows",
                     "columns") %in% names(row)))
 
   # Stacking many assessments is the point of the one-row form.
-  stacked <- do.call(rbind, lapply(list(iris, mtcars, airquality),
-                                   function(d) as.data.frame(dg_assess(d, verbose = FALSE))))
-  expect_equal(nrow(stacked), 3L)
+  one_row <- function(d) as.data.frame(dg_assess(d, verbose = FALSE))
+  stacked <- do.call(rbind, lapply(list(iris, mtcars, airquality), one_row))
+  expect_identical(nrow(stacked), 3L)
 })
 
 test_that("printing is quiet when asked and loud when not", {
@@ -67,8 +68,8 @@ test_that("printing is quiet when asked and loud when not", {
 test_that("results are reproducible across runs", {
   a <- dg_assess(airquality, verbose = FALSE)
   b <- dg_assess(airquality, verbose = FALSE)
-  expect_equal(a$scores, b$scores)
-  expect_equal(a$distribution, b$distribution)
+  expect_identical(a$scores, b$scores)
+  expect_identical(a$distribution, b$distribution)
 })
 
 test_that("a clean data set scores near one and a dirty one clearly lower", {
@@ -95,7 +96,7 @@ test_that("a clean data set scores near one and a dirty one clearly lower", {
 test_that("duplicates are counted without materialising every duplicate row", {
   df <- do.call(rbind, replicate(50, mtcars, simplify = FALSE))
   res <- detect_duplicates(df)
-  expect_equal(res$n, nrow(df) - nrow(mtcars))
+  expect_identical(res$n, nrow(df) - nrow(mtcars))
   # The examples slot is a small sample, never the full duplicate set, which
   # on a large input can be bigger than the input itself.
   expect_lte(nrow(res$examples), 5L)

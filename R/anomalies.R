@@ -7,7 +7,7 @@
 #'
 #' Requires the suggested \pkg{randomForest} package.
 #'
-#' @param data A data frame.
+#' @inheritParams detect_outliers
 #' @param target Column to predict. Defaults to the first numeric column.
 #' @param sample_size Rows used to fit the model.
 #' @param sd_threshold Residual cut-off in standard deviations.
@@ -30,7 +30,8 @@ flag_anomalies_in_relationships <- function(data, target = NULL,
                                             seed = 1L) {
   if (!requireNamespace("randomForest", quietly = TRUE)) {
     cli::cli_alert_warning(
-      "Package {.pkg randomForest} is not installed; skipping anomaly detection.")
+      paste("Package {.pkg randomForest} is not installed;",
+            "skipping anomaly detection."))
     return(NULL)
   }
   m <- numeric_matrix(data)

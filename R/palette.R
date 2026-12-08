@@ -65,9 +65,3 @@ score_band <- function(score) {
   if (score >= 0.9) "good" else if (score >= 0.7) "warning" else
     if (score >= 0.5) "serious" else "critical"
 }
-
-score_colour <- function(score) {
-  band <- score_band(score)
-  if (band == "not applicable") dg_palette$ink_muted else
-    unname(dg_palette$status[band])
-}

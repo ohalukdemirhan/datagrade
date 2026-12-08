@@ -1,7 +1,7 @@
 Package: datagrade
 Type: Package
 Title: Data Quality Assessment on the ISO/IEC 25012 Model
-Version: 0.3.1
+Version: 0.3.1.9000
 Authors@R: person("Omer Haluk", "Demirhan", email = "hlk01dn@gmail.com",
     role = c("aut", "cre"),
     comment = c(ORCID = "0009-0006-6188-8682"))

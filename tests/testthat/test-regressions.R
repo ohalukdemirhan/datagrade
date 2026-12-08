@@ -13,7 +13,7 @@ test_that("redundancy never reports the literal strings 'row' and 'col'", {
 
   no_redundancy <- flag_redundant_columns(iris, 0.99)
   expect_length(no_redundancy$columns, 0L)
-  expect_equal(nrow(no_redundancy$pairs), 0L)
+  expect_identical(nrow(no_redundancy$pairs), 0L)
 })
 
 test_that("a single redundant pair does not collapse the index matrix", {
@@ -21,30 +21,31 @@ test_that("a single redundant pair does not collapse the index matrix", {
   df <- data.frame(a = rnorm(100), b = rnorm(100))
   df$c <- df$a * 2 + rnorm(100, sd = 0.01)
   res <- flag_redundant_columns(df, 0.95)
-  expect_equal(nrow(res$pairs), 1L)
+  expect_identical(nrow(res$pairs), 1L)
   expect_setequal(c(res$pairs$column_1, res$pairs$column_2), c("a", "c"))
   expect_length(res$columns, 1L)
 })
 
-test_that("consistency is scored as a ratio in [0, 1] like every other dimension", {
+test_that("consistency is a ratio in [0, 1] like every other dimension", {
   # The dissertation computed this proportion and then multiplied it by 10 as
   # though it were already a 0-10 score, which is why it reports 2.5% for iris
   # where 25% was meant.
   res <- calculate_consistency_score(iris, vif_threshold = 5)
   expect_gte(res$score, 0)
   expect_lte(res$score, 1)
-  expect_equal(as_pct(res$score), round(res$score * 100, 1))
+  expect_identical(as_pct(res$score), round(res$score * 100, 1))
 
   report <- dg_assess(iris, verbose = FALSE)
   expect_true(all(report$scores[!is.na(report$scores)] <= 1))
   expect_true(all(report$scores[!is.na(report$scores)] >= 0))
 })
 
-test_that("a column with zero variance does not turn the outlier count into NA", {
+test_that("a zero-variance column does not turn the outlier count into NA", {
   df <- data.frame(constant = rep(5, 50), varying = c(rnorm(49), 100))
   res <- detect_outliers(df)
   expect_false(is.na(res$total))
-  expect_equal(res$by_column$n_outliers[res$by_column$column == "constant"], 0L)
+  by_col <- res$by_column
+  expect_identical(by_col$n_outliers[by_col$column == "constant"], 0L)
 
   report <- dg_assess(df, verbose = FALSE)
   expect_false(is.na(report$plausibility))
@@ -56,9 +57,9 @@ test_that("identifier columns are detected before storage type is consulted", {
   df <- data.frame(id = sprintf("CUST%03d", 1:20), n = rep(1:10, 2),
                    grp = rep(letters[1:4], 5), stringsAsFactors = FALSE)
   types <- detect_data_types(df)
-  expect_equal(unname(types[["id"]]), "ID")
-  expect_equal(unname(types[["grp"]]), "Categorical")
-  expect_equal(check_unique_identifiers(df), "id")
+  expect_identical(unname(types[["id"]]), "ID")
+  expect_identical(unname(types[["grp"]]), "Categorical")
+  expect_identical(check_unique_identifiers(df), "id")
 })
 
 test_that("a continuous numeric column is never mistaken for an identifier", {
@@ -69,13 +70,13 @@ test_that("a continuous numeric column is never mistaken for an identifier", {
   df <- data.frame(a = rnorm(500), b = rnorm(500), row_id = 1:500)
   df$d <- df$b * 1.0001
   types <- detect_data_types(df)
-  expect_equal(unname(types[["a"]]), "Numeric")
-  expect_equal(unname(types[["b"]]), "Numeric")
-  expect_equal(unname(types[["d"]]), "Numeric")
-  expect_equal(unname(types[["row_id"]]), "ID")
+  expect_identical(unname(types[["a"]]), "Numeric")
+  expect_identical(unname(types[["b"]]), "Numeric")
+  expect_identical(unname(types[["d"]]), "Numeric")
+  expect_identical(unname(types[["row_id"]]), "ID")
 
   report <- dg_assess(df, verbose = FALSE)
-  expect_equal(report$identifiers, "row_id")
+  expect_identical(report$identifiers, "row_id")
   expect_true(any(is.infinite(report$consistency$vif)))
   expect_lt(report$scores[["consistency"]], 1)
 })
@@ -96,24 +97,24 @@ test_that("text normalisation preserves non-ASCII letters, dates and e-mail", {
     stringsAsFactors = FALSE)
 
   gentle <- clean_text_columns(df)
-  expect_equal(gentle$city, c("Ağrı", "Çorum"))
-  expect_equal(gentle$email, df$email)
-  expect_equal(gentle$when, df$when)
+  expect_identical(gentle$city, c("Ağrı", "Çorum"))
+  expect_identical(gentle$email, df$email)
+  expect_identical(gentle$when, df$when)
 
   # Even with punctuation stripping on, Unicode letters survive.
   strict <- clean_text_columns(df, strip_punctuation = TRUE)
-  expect_equal(strict$city, c("Ağrı", "Çorum"))
-  expect_equal(strict$email, c("abcom", "cdorg"))
+  expect_identical(strict$city, c("Ağrı", "Çorum"))
+  expect_identical(strict$email, c("abcom", "cdorg"))
 })
 
-test_that("dates are parsed before text cleaning, so timeliness is measurable", {
+test_that("dates are parsed before text cleaning so timeliness is measurable", {
   df <- data.frame(when = c("2024-01-15", "2024-02-20", "2024-03-25"),
                    value = 1:3, stringsAsFactors = FALSE)
   report <- dg_assess(df, verbose = FALSE, strip_punctuation = TRUE)
-  expect_equal(report$parsed_dates, "when")
-  expect_equal(nrow(report$dates), 1L)
+  expect_identical(report$parsed_dates, "when")
+  expect_identical(nrow(report$dates), 1L)
   expect_false(is.na(report$scores[["currentness"]]))
-  expect_equal(report$timeliness, report$scores[["currentness"]])
+  expect_identical(report$timeliness, report$scores[["currentness"]])
 })
 
 test_that("kurtosis is excess kurtosis, so a normal sample scores near zero", {
@@ -134,7 +135,7 @@ test_that("every figure is a real ggplot object, not a discarded theme", {
   # with it.
   report <- dg_assess(iris, verbose = FALSE)
   figures <- dg_plots(report)
-  expect_true(length(figures) >= 4L)
+  expect_gte(length(figures), 4L)
   for (nm in names(figures)) {
     expect_s3_class(figures[[nm]], "ggplot")
     expect_false(inherits(figures[[nm]], "theme"))
@@ -157,7 +158,7 @@ test_that("the caller's data frame is never modified", {
   expect_identical(df, snapshot)
 })
 
-test_that("a date in another format is a format inconsistency, not a missing value", {
+test_that("a date in another format is inconsistent, not missing", {
   # Parsing used to turn the minority-format values into NA, so a present
   # value was reported as missing and format consistency never saw it.
   d <- data.frame(id = 1:40,
@@ -166,22 +167,23 @@ test_that("a date in another format is a format inconsistency, not a missing val
   d$when[1:3] <- c("03/02/2026", "14 Feb 2026", "2026.02.15")
   r <- dg_assess(d, verbose = FALSE)
   m <- r$measures
-  expect_equal(m$value[m$code == "COMP_VAL_ESP"], 1)
-  expect_equal(m$value[m$code == "COMP_REG"], 1)
-  expect_equal(m$a[m$code == "CONS_FORM"], 37)
-  expect_equal(m$b[m$code == "CONS_FORM"], 40)
-  expect_equal(r$missing$columns$n_missing[r$missing$columns$column == "when"], 0)
-  expect_equal(r$unparsed_dates$column, "when")
-  expect_equal(r$unparsed_dates$n, 3L)
+  expect_identical(m$value[m$code == "COMP_VAL_ESP"], 1)
+  expect_identical(m$value[m$code == "COMP_REG"], 1)
+  expect_identical(m$a[m$code == "CONS_FORM"], 37)
+  expect_identical(m$b[m$code == "CONS_FORM"], 40)
+  cols <- r$missing$columns
+  expect_identical(cols$n_missing[cols$column == "when"], 0L)
+  expect_identical(r$unparsed_dates$column, "when")
+  expect_identical(r$unparsed_dates$n, 3L)
   out <- cli::cli_fmt(print(r))
-  expect_true(any(grepl("Dates in another format", out)))
+  expect_true(any(grepl("Dates in another format", out, fixed = TRUE)))
   # Genuinely missing dates are still missing.
   d$when[10] <- NA
   m2 <- dg_assess(d, verbose = FALSE)$measures
-  expect_equal(m2$a[m2$code == "COMP_VAL_ESP"], 79)
+  expect_identical(m2$a[m2$code == "COMP_VAL_ESP"], 79)
 })
 
-test_that("blank cells neither block date detection nor count as format errors", {
+test_that("blank cells neither block date detection nor count as errors", {
   # Seen on NYC 311 data: an open case has an empty closed_date, so a third of
   # the column was "" and the column was not recognised as dates at all.
   d <- data.frame(id = 1:30,
@@ -189,8 +191,9 @@ test_that("blank cells neither block date detection nor count as format errors",
                   stringsAsFactors = FALSE)
   r <- dg_assess(d, verbose = FALSE)
   expect_true("closed" %in% r$parsed_dates)
-  expect_equal(nrow(r$unparsed_dates), 0L)
+  expect_identical(nrow(r$unparsed_dates), 0L)
   m <- r$measures
-  expect_equal(m$a[m$code == "COMP_VAL_ESP"], 50)
-  expect_equal(r$missing$columns$n_missing[r$missing$columns$column == "closed"], 10)
+  expect_identical(m$a[m$code == "COMP_VAL_ESP"], 50)
+  cols <- r$missing$columns
+  expect_identical(cols$n_missing[cols$column == "closed"], 10L)
 })

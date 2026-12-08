@@ -26,7 +26,7 @@ sample_kurtosis <- function(x) {
 #' is limited to 5,000 observations by its own definition, so larger columns are
 #' tested on a deterministic subsample and the sample size used is reported.
 #'
-#' @param data A data frame.
+#' @inheritParams detect_outliers
 #' @param sample_size Observations used for the normality test.
 #' @param seed Seed for the subsample, so repeated runs agree.
 #' @return A data frame with one row per numeric column.
@@ -36,8 +36,9 @@ sample_kurtosis <- function(x) {
 analyze_distribution <- function(data, sample_size = 5000L, seed = 1L) {
   cols <- numeric_cols(data)
   if (length(cols) == 0L) {
-    return(data.frame(column = character(0), n = integer(0), skewness = numeric(0),
-                      excess_kurtosis = numeric(0), shapiro_p = numeric(0),
+    return(data.frame(column = character(0), n = integer(0),
+                      skewness = numeric(0), excess_kurtosis = numeric(0),
+                      shapiro_p = numeric(0),
                       shapiro_n = integer(0), normal = logical(0),
                       stringsAsFactors = FALSE))
   }
