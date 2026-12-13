@@ -25,7 +25,8 @@ free text.
 The uniqueness test is evaluated **before** the storage-type tests. In the
 dissertation's pseudocode (Appendix A.3) it came last, which made the `"ID"`
 branch unreachable: a character key matched `is.character()` and returned
-`"Text"` first.
+`"Text"` first. Date columns are the one exception and are recognised first:
+a daily series is distinct in every row by construction and is not a key.
 }
 \examples{
 detect_data_types(data.frame(id = c("a", "b"), n = 1:2))

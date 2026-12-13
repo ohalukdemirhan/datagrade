@@ -1,0 +1,4034 @@
+{
+  "generated_with": "datagrade 0.3.1.9000",
+  "specs": {
+    "iris": {
+      "required": ["Sepal.Length", "Species"],
+      "ranges": {
+        "Sepal.Length": [4.5, 7.5],
+        "Petal.Width": [0, 2]
+      },
+      "domains": {
+        "Species": ["setosa", "versicolor"]
+      },
+      "credible_ranges": {
+        "Sepal.Width": [2.5, 4]
+      },
+      "expected_records": 160
+    },
+    "orders": {
+      "patterns": {
+        "order_id": "^ORD-[0-9]{5}$",
+        "postcode": "^[A-Z]{1,2}[0-9]{1,2} [0-9][A-Z]{2}$"
+      },
+      "domains": {
+        "country": ["GB", "TR", "DE", "FR"]
+      },
+      "ranges": {
+        "unit_price": [0.5, 500],
+        "quantity": [1, 20]
+      },
+      "foreign_keys": {
+        "customer": ["Acme Ltd", "Globex", "Initech"]
+      },
+      "rules": {
+        "order": "placed <= shipped",
+        "positive": "total > 0"
+      },
+      "formats": {
+        "country": "^[A-Z]{2}$"
+      },
+      "credible_domains": {
+        "country": ["GB", "TR"]
+      },
+      "source_trust": {
+        "order_id": "erp",
+        "customer": "crm",
+        "total": "erp"
+      },
+      "trusted_sources": "erp",
+      "update_column": "placed",
+      "update_interval": 3,
+      "max_age": 365,
+      "as_of": "2026-06-30"
+    },
+    "airquality": {
+      "required": ["Ozone", "Temp", "Month", "Day"],
+      "ranges": {
+        "Temp": [60, 95]
+      },
+      "expected_records": 153,
+      "rules": {
+        "summer": "Month >= 5"
+      }
+    },
+    "visits_dayfirst": {
+      "as_of": "2024-06-01",
+      "max_age": 60,
+      "update_interval": 1
+    },
+    "visits_dotted": {
+      "as_of": "2024-06-01",
+      "max_age": 60
+    },
+    "flags": {
+      "null_equivalents": []
+    }
+  },
+  "settings": {
+    "default": [],
+    "iqr_median": {
+      "outlier_method": "iqr",
+      "imputation_method": "median",
+      "correlation_threshold": 0.7,
+      "vif_threshold": 10
+    }
+  },
+  "cases": {
+    "airquality/default": {
+      "case": "airquality",
+      "settings": "default",
+      "n_row": 153,
+      "n_col": 6,
+      "types": {
+        "Ozone": "Numeric",
+        "Solar.R": "Numeric",
+        "Wind": "Numeric",
+        "Temp": "Numeric",
+        "Month": "Numeric",
+        "Day": "Numeric"
+      },
+      "parsed_dates": [],
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": 0.934640522875817,
+          "a": 143,
+          "b": 153,
+          "applicable": true
+        },
+        {
+          "code": "COMP_REG",
+          "value": 0.758169934640523,
+          "a": 116,
+          "b": 153,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 0.939542483660131,
+          "a": 575,
+          "b": 612,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": 1,
+          "a": 153,
+          "b": 153,
+          "applicable": true
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": 1,
+          "a": 6,
+          "b": 6,
+          "applicable": true
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": 1,
+          "a": 153,
+          "b": 153,
+          "applicable": true
+        },
+        {
+          "code": "CONS_FORM",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        }
+      ],
+      "scores": {
+        "accuracy": 0.934640522875817,
+        "completeness": 0.899237472766884,
+        "consistency": 1,
+        "credibility": null,
+        "currentness": null
+      },
+      "overall": 0.944625998547567,
+      "plausibility": 0.997711670480549,
+      "missing": {
+        "Ozone": 37,
+        "Solar.R": 7,
+        "Wind": 0,
+        "Temp": 0,
+        "Month": 0,
+        "Day": 0
+      },
+      "n_complete_rows": 111,
+      "duplicates": 0,
+      "outliers": {
+        "Ozone": 1,
+        "Solar.R": 0,
+        "Wind": 1,
+        "Temp": 0,
+        "Month": 0,
+        "Day": 0
+      },
+      "redundant_pairs": 2,
+      "redundant_drop": "Ozone",
+      "vif": {
+        "Ozone": 1.97133041655696,
+        "Solar.R": 1.19943683840722,
+        "Wind": 1.48727732003353,
+        "Temp": 2.10876408871709,
+        "Month": 1.29039667713548,
+        "Day": 1.04628884714425
+      },
+      "inflated": [],
+      "distribution": [
+        {
+          "column": "Ozone",
+          "skewness": 1.20986555156197,
+          "excess_kurtosis": 1.11224306699399,
+          "shapiro_p": 2.78960157023724e-08
+        },
+        {
+          "column": "Solar.R",
+          "skewness": -0.419289251989128,
+          "excess_kurtosis": -1.00405806932578,
+          "shapiro_p": 9.49195595921245e-06
+        },
+        {
+          "column": "Wind",
+          "skewness": 0.341027534935294,
+          "excess_kurtosis": 0.0288646774585786,
+          "shapiro_p": 0.117792769761667
+        },
+        {
+          "column": "Temp",
+          "skewness": -0.370507250377344,
+          "excess_kurtosis": -0.462892872157194,
+          "shapiro_p": 0.00931935599077452
+        },
+        {
+          "column": "Month",
+          "skewness": -0.00234481028063292,
+          "excess_kurtosis": -1.31674648371698,
+          "shapiro_p": 2.25825224058178e-09
+        },
+        {
+          "column": "Day",
+          "skewness": 0.00260008257808185,
+          "excess_kurtosis": -1.22244060374125,
+          "shapiro_p": 5.04766301543971e-05
+        }
+      ],
+      "dates": []
+    },
+    "airquality/iqr_median": {
+      "case": "airquality",
+      "settings": "iqr_median",
+      "n_row": 153,
+      "n_col": 6,
+      "types": {
+        "Ozone": "Numeric",
+        "Solar.R": "Numeric",
+        "Wind": "Numeric",
+        "Temp": "Numeric",
+        "Month": "Numeric",
+        "Day": "Numeric"
+      },
+      "parsed_dates": [],
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": 0.934640522875817,
+          "a": 143,
+          "b": 153,
+          "applicable": true
+        },
+        {
+          "code": "COMP_REG",
+          "value": 0.758169934640523,
+          "a": 116,
+          "b": 153,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 0.939542483660131,
+          "a": 575,
+          "b": 612,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": 1,
+          "a": 153,
+          "b": 153,
+          "applicable": true
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": 1,
+          "a": 6,
+          "b": 6,
+          "applicable": true
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": 1,
+          "a": 153,
+          "b": 153,
+          "applicable": true
+        },
+        {
+          "code": "CONS_FORM",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        }
+      ],
+      "scores": {
+        "accuracy": 0.934640522875817,
+        "completeness": 0.899237472766884,
+        "consistency": 1,
+        "credibility": null,
+        "currentness": null
+      },
+      "overall": 0.944625998547567,
+      "plausibility": 0.994279176201373,
+      "missing": {
+        "Ozone": 37,
+        "Solar.R": 7,
+        "Wind": 0,
+        "Temp": 0,
+        "Month": 0,
+        "Day": 0
+      },
+      "n_complete_rows": 111,
+      "duplicates": 0,
+      "outliers": {
+        "Ozone": 2,
+        "Solar.R": 0,
+        "Wind": 3,
+        "Temp": 0,
+        "Month": 0,
+        "Day": 0
+      },
+      "redundant_pairs": 0,
+      "redundant_drop": [],
+      "vif": {
+        "Ozone": 1.91597582030899,
+        "Solar.R": 1.20048135146497,
+        "Wind": 1.48839073977944,
+        "Temp": 2.02923189130902,
+        "Month": 1.27791411510165,
+        "Day": 1.04486537962768
+      },
+      "inflated": [],
+      "distribution": [
+        {
+          "column": "Ozone",
+          "skewness": 1.20986555156197,
+          "excess_kurtosis": 1.11224306699399,
+          "shapiro_p": 2.78960157023724e-08
+        },
+        {
+          "column": "Solar.R",
+          "skewness": -0.419289251989128,
+          "excess_kurtosis": -1.00405806932578,
+          "shapiro_p": 9.49195595921245e-06
+        },
+        {
+          "column": "Wind",
+          "skewness": 0.341027534935294,
+          "excess_kurtosis": 0.0288646774585786,
+          "shapiro_p": 0.117792769761667
+        },
+        {
+          "column": "Temp",
+          "skewness": -0.370507250377344,
+          "excess_kurtosis": -0.462892872157194,
+          "shapiro_p": 0.00931935599077452
+        },
+        {
+          "column": "Month",
+          "skewness": -0.00234481028063292,
+          "excess_kurtosis": -1.31674648371698,
+          "shapiro_p": 2.25825224058178e-09
+        },
+        {
+          "column": "Day",
+          "skewness": 0.00260008257808185,
+          "excess_kurtosis": -1.22244060374125,
+          "shapiro_p": 5.04766301543971e-05
+        }
+      ],
+      "dates": []
+    },
+    "esoph/default": {
+      "case": "esoph",
+      "settings": "default",
+      "n_row": 88,
+      "n_col": 4,
+      "types": {
+        "agegp": "Categorical",
+        "alcgp": "Categorical",
+        "ncases": "Numeric",
+        "ncontrols": "Numeric"
+      },
+      "parsed_dates": [],
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "COMP_REG",
+          "value": 1,
+          "a": 88,
+          "b": 88,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 1,
+          "a": 352,
+          "b": 352,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 1,
+          "a": 176,
+          "b": 176,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": 1,
+          "a": 2,
+          "b": 2,
+          "applicable": true
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": 0.6875,
+          "a": 121,
+          "b": 176,
+          "applicable": true
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        }
+      ],
+      "scores": {
+        "accuracy": null,
+        "completeness": 1,
+        "consistency": 0.84375,
+        "credibility": null,
+        "currentness": null
+      },
+      "overall": 0.921875,
+      "plausibility": 0.982954545454545,
+      "missing": {
+        "agegp": 0,
+        "alcgp": 0,
+        "ncases": 0,
+        "ncontrols": 0
+      },
+      "n_complete_rows": 88,
+      "duplicates": 6,
+      "outliers": {
+        "ncases": 1,
+        "ncontrols": 2
+      },
+      "redundant_pairs": 0,
+      "redundant_drop": [],
+      "vif": {
+        "ncases": 1.01118011842739,
+        "ncontrols": 1.01118011842739
+      },
+      "inflated": [],
+      "distribution": [
+        {
+          "column": "ncases",
+          "skewness": 2.20133556083535,
+          "excess_kurtosis": 7.75952913266944,
+          "shapiro_p": 2.28466155137852e-10
+        },
+        {
+          "column": "ncontrols",
+          "skewness": 2.16727314648621,
+          "excess_kurtosis": 4.51496565478386,
+          "shapiro_p": 4.8305714965145e-12
+        }
+      ],
+      "dates": []
+    },
+    "esoph/iqr_median": {
+      "case": "esoph",
+      "settings": "iqr_median",
+      "n_row": 88,
+      "n_col": 4,
+      "types": {
+        "agegp": "Categorical",
+        "alcgp": "Categorical",
+        "ncases": "Numeric",
+        "ncontrols": "Numeric"
+      },
+      "parsed_dates": [],
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "COMP_REG",
+          "value": 1,
+          "a": 88,
+          "b": 88,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 1,
+          "a": 352,
+          "b": 352,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 1,
+          "a": 176,
+          "b": 176,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": 1,
+          "a": 2,
+          "b": 2,
+          "applicable": true
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": 0.6875,
+          "a": 121,
+          "b": 176,
+          "applicable": true
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        }
+      ],
+      "scores": {
+        "accuracy": null,
+        "completeness": 1,
+        "consistency": 0.84375,
+        "credibility": null,
+        "currentness": null
+      },
+      "overall": 0.921875,
+      "plausibility": 0.943181818181818,
+      "missing": {
+        "agegp": 0,
+        "alcgp": 0,
+        "ncases": 0,
+        "ncontrols": 0
+      },
+      "n_complete_rows": 88,
+      "duplicates": 6,
+      "outliers": {
+        "ncases": 1,
+        "ncontrols": 9
+      },
+      "redundant_pairs": 0,
+      "redundant_drop": [],
+      "vif": {
+        "ncases": 1.01118011842739,
+        "ncontrols": 1.01118011842739
+      },
+      "inflated": [],
+      "distribution": [
+        {
+          "column": "ncases",
+          "skewness": 2.20133556083535,
+          "excess_kurtosis": 7.75952913266944,
+          "shapiro_p": 2.28466155137852e-10
+        },
+        {
+          "column": "ncontrols",
+          "skewness": 2.16727314648621,
+          "excess_kurtosis": 4.51496565478386,
+          "shapiro_p": 4.8305714965145e-12
+        }
+      ],
+      "dates": []
+    },
+    "flags/default": {
+      "case": "flags",
+      "settings": "default",
+      "n_row": 60,
+      "n_col": 8,
+      "types": {
+        "id": "ID",
+        "active": "Logical",
+        "empty": "Logical",
+        "constant": "Numeric",
+        "x": "Numeric",
+        "y": "Numeric",
+        "z": "Numeric",
+        "w": "Numeric"
+      },
+      "parsed_dates": [],
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "COMP_REG",
+          "value": 0,
+          "a": 0,
+          "b": 60,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 0.835416666666667,
+          "a": 401,
+          "b": 480,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": 0.5,
+          "a": 2,
+          "b": 4,
+          "applicable": true
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        }
+      ],
+      "scores": {
+        "accuracy": null,
+        "completeness": 0.417708333333333,
+        "consistency": 0.5,
+        "credibility": null,
+        "currentness": null
+      },
+      "overall": 0.458854166666667,
+      "plausibility": 1,
+      "missing": {
+        "id": 0,
+        "active": 19,
+        "empty": 60,
+        "constant": 0,
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 0
+      },
+      "n_complete_rows": 0,
+      "duplicates": 0,
+      "outliers": {
+        "constant": 0,
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 0
+      },
+      "redundant_pairs": 3,
+      "redundant_drop": ["x", "y"],
+      "vif": {
+        "x": 1e+308,
+        "y": 1e+308,
+        "z": 1.0024547015097,
+        "w": 1.0024547015097
+      },
+      "inflated": ["x", "y"],
+      "distribution": [
+        {
+          "column": "constant",
+          "skewness": null,
+          "excess_kurtosis": null,
+          "shapiro_p": null
+        },
+        {
+          "column": "x",
+          "skewness": -0.076733610407812,
+          "excess_kurtosis": -0.547789843104857,
+          "shapiro_p": 0.830820523052725
+        },
+        {
+          "column": "y",
+          "skewness": -0.0767336104078138,
+          "excess_kurtosis": -0.547789843104852,
+          "shapiro_p": 0.830820523052688
+        },
+        {
+          "column": "z",
+          "skewness": -0.0767336104078132,
+          "excess_kurtosis": -0.547789843104854,
+          "shapiro_p": 0.8308205230527
+        },
+        {
+          "column": "w",
+          "skewness": 0.15614586399145,
+          "excess_kurtosis": -0.156017898065555,
+          "shapiro_p": 0.861347009215697
+        }
+      ],
+      "dates": []
+    },
+    "flags/iqr_median": {
+      "case": "flags",
+      "settings": "iqr_median",
+      "n_row": 60,
+      "n_col": 8,
+      "types": {
+        "id": "ID",
+        "active": "Logical",
+        "empty": "Logical",
+        "constant": "Numeric",
+        "x": "Numeric",
+        "y": "Numeric",
+        "z": "Numeric",
+        "w": "Numeric"
+      },
+      "parsed_dates": [],
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "COMP_REG",
+          "value": 0,
+          "a": 0,
+          "b": 60,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 0.835416666666667,
+          "a": 401,
+          "b": 480,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": 0.5,
+          "a": 2,
+          "b": 4,
+          "applicable": true
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        }
+      ],
+      "scores": {
+        "accuracy": null,
+        "completeness": 0.417708333333333,
+        "consistency": 0.5,
+        "credibility": null,
+        "currentness": null
+      },
+      "overall": 0.458854166666667,
+      "plausibility": 1,
+      "missing": {
+        "id": 0,
+        "active": 19,
+        "empty": 60,
+        "constant": 0,
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 0
+      },
+      "n_complete_rows": 0,
+      "duplicates": 0,
+      "outliers": {
+        "constant": 0,
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 0
+      },
+      "redundant_pairs": 3,
+      "redundant_drop": ["x", "y"],
+      "vif": {
+        "x": 1e+308,
+        "y": 1e+308,
+        "z": 1.0024547015097,
+        "w": 1.0024547015097
+      },
+      "inflated": ["x", "y"],
+      "distribution": [
+        {
+          "column": "constant",
+          "skewness": null,
+          "excess_kurtosis": null,
+          "shapiro_p": null
+        },
+        {
+          "column": "x",
+          "skewness": -0.076733610407812,
+          "excess_kurtosis": -0.547789843104857,
+          "shapiro_p": 0.830820523052725
+        },
+        {
+          "column": "y",
+          "skewness": -0.0767336104078138,
+          "excess_kurtosis": -0.547789843104852,
+          "shapiro_p": 0.830820523052688
+        },
+        {
+          "column": "z",
+          "skewness": -0.0767336104078132,
+          "excess_kurtosis": -0.547789843104854,
+          "shapiro_p": 0.8308205230527
+        },
+        {
+          "column": "w",
+          "skewness": 0.15614586399145,
+          "excess_kurtosis": -0.156017898065555,
+          "shapiro_p": 0.861347009215697
+        }
+      ],
+      "dates": []
+    },
+    "iris/default": {
+      "case": "iris",
+      "settings": "default",
+      "n_row": 150,
+      "n_col": 5,
+      "types": {
+        "Sepal.Length": "Numeric",
+        "Sepal.Width": "Numeric",
+        "Petal.Length": "Numeric",
+        "Petal.Width": "Numeric",
+        "Species": "Categorical"
+      },
+      "parsed_dates": [],
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": 0.666666666666667,
+          "a": 100,
+          "b": 150,
+          "applicable": true
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": 0.89,
+          "a": 267,
+          "b": 300,
+          "applicable": true
+        },
+        {
+          "code": "COMP_REG",
+          "value": 1,
+          "a": 150,
+          "b": 150,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 1,
+          "a": 300,
+          "b": 300,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": 0.9375,
+          "a": 150,
+          "b": 160,
+          "applicable": true
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 1,
+          "a": 150,
+          "b": 150,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": 0.25,
+          "a": 1,
+          "b": 4,
+          "applicable": true
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": 1,
+          "a": 150,
+          "b": 150,
+          "applicable": true
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": 0.906666666666667,
+          "a": 136,
+          "b": 150,
+          "applicable": true
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        }
+      ],
+      "scores": {
+        "accuracy": 0.778333333333333,
+        "completeness": 0.984375,
+        "consistency": 0.625,
+        "credibility": 0.906666666666667,
+        "currentness": null
+      },
+      "overall": 0.82359375,
+      "plausibility": 0.998333333333333,
+      "missing": {
+        "Sepal.Length": 0,
+        "Sepal.Width": 0,
+        "Petal.Length": 0,
+        "Petal.Width": 0,
+        "Species": 0
+      },
+      "n_complete_rows": 150,
+      "duplicates": 1,
+      "outliers": {
+        "Sepal.Length": 0,
+        "Sepal.Width": 1,
+        "Petal.Length": 0,
+        "Petal.Width": 0
+      },
+      "redundant_pairs": 3,
+      "redundant_drop": ["Petal.Length", "Petal.Width"],
+      "vif": {
+        "Sepal.Length": 7.07272201393942,
+        "Sepal.Width": 2.10087167612423,
+        "Petal.Length": 31.2614977749206,
+        "Petal.Width": 16.0901754199081
+      },
+      "inflated": ["Sepal.Length", "Petal.Length", "Petal.Width"],
+      "distribution": [
+        {
+          "column": "Sepal.Length",
+          "skewness": 0.308640729589268,
+          "excess_kurtosis": -0.60581253484815,
+          "shapiro_p": 0.0101811611756292
+        },
+        {
+          "column": "Sepal.Width",
+          "skewness": 0.312614703922861,
+          "excess_kurtosis": 0.138704676680722,
+          "shapiro_p": 0.101154268435904
+        },
+        {
+          "column": "Petal.Length",
+          "skewness": -0.269410930305302,
+          "excess_kurtosis": -1.41685743173086,
+          "shapiro_p": 7.412263006371e-10
+        },
+        {
+          "column": "Petal.Width",
+          "skewness": -0.100916565295792,
+          "excess_kurtosis": -1.35817922060203,
+          "shapiro_p": 1.68046516713969e-08
+        }
+      ],
+      "dates": []
+    },
+    "iris/iqr_median": {
+      "case": "iris",
+      "settings": "iqr_median",
+      "n_row": 150,
+      "n_col": 5,
+      "types": {
+        "Sepal.Length": "Numeric",
+        "Sepal.Width": "Numeric",
+        "Petal.Length": "Numeric",
+        "Petal.Width": "Numeric",
+        "Species": "Categorical"
+      },
+      "parsed_dates": [],
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": 0.666666666666667,
+          "a": 100,
+          "b": 150,
+          "applicable": true
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": 0.89,
+          "a": 267,
+          "b": 300,
+          "applicable": true
+        },
+        {
+          "code": "COMP_REG",
+          "value": 1,
+          "a": 150,
+          "b": 150,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 1,
+          "a": 300,
+          "b": 300,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": 0.9375,
+          "a": 150,
+          "b": 160,
+          "applicable": true
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 1,
+          "a": 150,
+          "b": 150,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": 0.5,
+          "a": 2,
+          "b": 4,
+          "applicable": true
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": 1,
+          "a": 150,
+          "b": 150,
+          "applicable": true
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": 0.906666666666667,
+          "a": 136,
+          "b": 150,
+          "applicable": true
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        }
+      ],
+      "scores": {
+        "accuracy": 0.778333333333333,
+        "completeness": 0.984375,
+        "consistency": 0.75,
+        "credibility": 0.906666666666667,
+        "currentness": null
+      },
+      "overall": 0.85484375,
+      "plausibility": 0.993333333333333,
+      "missing": {
+        "Sepal.Length": 0,
+        "Sepal.Width": 0,
+        "Petal.Length": 0,
+        "Petal.Width": 0,
+        "Species": 0
+      },
+      "n_complete_rows": 150,
+      "duplicates": 1,
+      "outliers": {
+        "Sepal.Length": 0,
+        "Sepal.Width": 4,
+        "Petal.Length": 0,
+        "Petal.Width": 0
+      },
+      "redundant_pairs": 3,
+      "redundant_drop": ["Petal.Length", "Petal.Width"],
+      "vif": {
+        "Sepal.Length": 7.07272201393942,
+        "Sepal.Width": 2.10087167612423,
+        "Petal.Length": 31.2614977749206,
+        "Petal.Width": 16.0901754199081
+      },
+      "inflated": ["Petal.Length", "Petal.Width"],
+      "distribution": [
+        {
+          "column": "Sepal.Length",
+          "skewness": 0.308640729589268,
+          "excess_kurtosis": -0.60581253484815,
+          "shapiro_p": 0.0101811611756292
+        },
+        {
+          "column": "Sepal.Width",
+          "skewness": 0.312614703922861,
+          "excess_kurtosis": 0.138704676680722,
+          "shapiro_p": 0.101154268435904
+        },
+        {
+          "column": "Petal.Length",
+          "skewness": -0.269410930305302,
+          "excess_kurtosis": -1.41685743173086,
+          "shapiro_p": 7.412263006371e-10
+        },
+        {
+          "column": "Petal.Width",
+          "skewness": -0.100916565295792,
+          "excess_kurtosis": -1.35817922060203,
+          "shapiro_p": 1.68046516713969e-08
+        }
+      ],
+      "dates": []
+    },
+    "mtcars/default": {
+      "case": "mtcars",
+      "settings": "default",
+      "n_row": 32,
+      "n_col": 12,
+      "types": {
+        "model": "ID",
+        "mpg": "Numeric",
+        "cyl": "Numeric",
+        "disp": "Numeric",
+        "hp": "Numeric",
+        "drat": "Numeric",
+        "wt": "Numeric",
+        "qsec": "Numeric",
+        "vs": "Numeric",
+        "am": "Numeric",
+        "gear": "Numeric",
+        "carb": "Numeric"
+      },
+      "parsed_dates": [],
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "COMP_REG",
+          "value": 1,
+          "a": 32,
+          "b": 32,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 1,
+          "a": 384,
+          "b": 384,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 1,
+          "a": 32,
+          "b": 32,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": 0.272727272727273,
+          "a": 3,
+          "b": 11,
+          "applicable": true
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        }
+      ],
+      "scores": {
+        "accuracy": null,
+        "completeness": 1,
+        "consistency": 0.272727272727273,
+        "credibility": null,
+        "currentness": null
+      },
+      "overall": 0.636363636363636,
+      "plausibility": 0.997159090909091,
+      "missing": {
+        "model": 0,
+        "mpg": 0,
+        "cyl": 0,
+        "disp": 0,
+        "hp": 0,
+        "drat": 0,
+        "wt": 0,
+        "qsec": 0,
+        "vs": 0,
+        "am": 0,
+        "gear": 0,
+        "carb": 0
+      },
+      "n_complete_rows": 32,
+      "duplicates": 0,
+      "outliers": {
+        "mpg": 0,
+        "cyl": 0,
+        "disp": 0,
+        "hp": 0,
+        "drat": 0,
+        "wt": 0,
+        "qsec": 0,
+        "vs": 0,
+        "am": 0,
+        "gear": 0,
+        "carb": 1
+      },
+      "redundant_pairs": 36,
+      "redundant_drop": ["cyl", "disp", "mpg", "wt", "carb", "am", "hp", "drat", "qsec"],
+      "vif": {
+        "mpg": 7.63450651914705,
+        "cyl": 15.3821586443235,
+        "disp": 22.1943595674245,
+        "hp": 10.2879879441368,
+        "drat": 3.41184579053806,
+        "wt": 17.9424162695919,
+        "qsec": 7.98037324302228,
+        "vs": 4.97126461242685,
+        "am": 4.98087951173873,
+        "gear": 5.40659925008459,
+        "carb": 7.93055259273745
+      },
+      "inflated": ["mpg", "cyl", "disp", "hp", "wt", "qsec", "gear", "carb"],
+      "distribution": [
+        {
+          "column": "mpg",
+          "skewness": 0.610655017573288,
+          "excess_kurtosis": -0.372766029820893,
+          "shapiro_p": 0.122881358539443
+        },
+        {
+          "column": "cyl",
+          "skewness": -0.174611913930169,
+          "excess_kurtosis": -1.76211977398177,
+          "shapiro_p": 6.05833813310344e-06
+        },
+        {
+          "column": "disp",
+          "skewness": 0.381657034147599,
+          "excess_kurtosis": -1.2072119466699,
+          "shapiro_p": 0.0208065696108595
+        },
+        {
+          "column": "hp",
+          "skewness": 0.726023656361273,
+          "excess_kurtosis": -0.135551121097421,
+          "shapiro_p": 0.0488082381051731
+        },
+        {
+          "column": "drat",
+          "skewness": 0.265903904603493,
+          "excess_kurtosis": -0.714700615734489,
+          "shapiro_p": 0.110060757426685
+        },
+        {
+          "column": "wt",
+          "skewness": 0.423146464177225,
+          "excess_kurtosis": -0.0227107528393122,
+          "shapiro_p": 0.0926549888932115
+        },
+        {
+          "column": "qsec",
+          "skewness": 0.369045278509436,
+          "excess_kurtosis": 0.335114219571392,
+          "shapiro_p": 0.593517649295172
+        },
+        {
+          "column": "vs",
+          "skewness": 0.240257688369044,
+          "excess_kurtosis": -2.00193762400794,
+          "shapiro_p": null
+        },
+        {
+          "column": "am",
+          "skewness": 0.364015894329693,
+          "excess_kurtosis": -1.92474142839069,
+          "shapiro_p": null
+        },
+        {
+          "column": "gear",
+          "skewness": 0.52885446231085,
+          "excess_kurtosis": -1.06975067515432,
+          "shapiro_p": 1.30684376520842e-05
+        },
+        {
+          "column": "carb",
+          "skewness": 1.05087376449851,
+          "excess_kurtosis": 1.25704307347743,
+          "shapiro_p": 0.000438240495931375
+        }
+      ],
+      "dates": []
+    },
+    "mtcars/iqr_median": {
+      "case": "mtcars",
+      "settings": "iqr_median",
+      "n_row": 32,
+      "n_col": 12,
+      "types": {
+        "model": "ID",
+        "mpg": "Numeric",
+        "cyl": "Numeric",
+        "disp": "Numeric",
+        "hp": "Numeric",
+        "drat": "Numeric",
+        "wt": "Numeric",
+        "qsec": "Numeric",
+        "vs": "Numeric",
+        "am": "Numeric",
+        "gear": "Numeric",
+        "carb": "Numeric"
+      },
+      "parsed_dates": [],
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "COMP_REG",
+          "value": 1,
+          "a": 32,
+          "b": 32,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 1,
+          "a": 384,
+          "b": 384,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 1,
+          "a": 32,
+          "b": 32,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": 0.636363636363636,
+          "a": 7,
+          "b": 11,
+          "applicable": true
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        }
+      ],
+      "scores": {
+        "accuracy": null,
+        "completeness": 1,
+        "consistency": 0.636363636363636,
+        "credibility": null,
+        "currentness": null
+      },
+      "overall": 0.818181818181818,
+      "plausibility": 0.980113636363636,
+      "missing": {
+        "model": 0,
+        "mpg": 0,
+        "cyl": 0,
+        "disp": 0,
+        "hp": 0,
+        "drat": 0,
+        "wt": 0,
+        "qsec": 0,
+        "vs": 0,
+        "am": 0,
+        "gear": 0,
+        "carb": 0
+      },
+      "n_complete_rows": 32,
+      "duplicates": 0,
+      "outliers": {
+        "mpg": 1,
+        "cyl": 0,
+        "disp": 0,
+        "hp": 1,
+        "drat": 0,
+        "wt": 3,
+        "qsec": 1,
+        "vs": 0,
+        "am": 0,
+        "gear": 0,
+        "carb": 1
+      },
+      "redundant_pairs": 19,
+      "redundant_drop": ["disp", "hp", "cyl", "am", "wt", "qsec"],
+      "vif": {
+        "mpg": 7.63450651914705,
+        "cyl": 15.3821586443235,
+        "disp": 22.1943595674245,
+        "hp": 10.2879879441368,
+        "drat": 3.41184579053806,
+        "wt": 17.9424162695919,
+        "qsec": 7.98037324302228,
+        "vs": 4.97126461242685,
+        "am": 4.98087951173873,
+        "gear": 5.40659925008459,
+        "carb": 7.93055259273745
+      },
+      "inflated": ["cyl", "disp", "hp", "wt"],
+      "distribution": [
+        {
+          "column": "mpg",
+          "skewness": 0.610655017573288,
+          "excess_kurtosis": -0.372766029820893,
+          "shapiro_p": 0.122881358539443
+        },
+        {
+          "column": "cyl",
+          "skewness": -0.174611913930169,
+          "excess_kurtosis": -1.76211977398177,
+          "shapiro_p": 6.05833813310344e-06
+        },
+        {
+          "column": "disp",
+          "skewness": 0.381657034147599,
+          "excess_kurtosis": -1.2072119466699,
+          "shapiro_p": 0.0208065696108595
+        },
+        {
+          "column": "hp",
+          "skewness": 0.726023656361273,
+          "excess_kurtosis": -0.135551121097421,
+          "shapiro_p": 0.0488082381051731
+        },
+        {
+          "column": "drat",
+          "skewness": 0.265903904603493,
+          "excess_kurtosis": -0.714700615734489,
+          "shapiro_p": 0.110060757426685
+        },
+        {
+          "column": "wt",
+          "skewness": 0.423146464177225,
+          "excess_kurtosis": -0.0227107528393122,
+          "shapiro_p": 0.0926549888932115
+        },
+        {
+          "column": "qsec",
+          "skewness": 0.369045278509436,
+          "excess_kurtosis": 0.335114219571392,
+          "shapiro_p": 0.593517649295172
+        },
+        {
+          "column": "vs",
+          "skewness": 0.240257688369044,
+          "excess_kurtosis": -2.00193762400794,
+          "shapiro_p": null
+        },
+        {
+          "column": "am",
+          "skewness": 0.364015894329693,
+          "excess_kurtosis": -1.92474142839069,
+          "shapiro_p": null
+        },
+        {
+          "column": "gear",
+          "skewness": 0.52885446231085,
+          "excess_kurtosis": -1.06975067515432,
+          "shapiro_p": 1.30684376520842e-05
+        },
+        {
+          "column": "carb",
+          "skewness": 1.05087376449851,
+          "excess_kurtosis": 1.25704307347743,
+          "shapiro_p": 0.000438240495931375
+        }
+      ],
+      "dates": []
+    },
+    "notes/default": {
+      "case": "notes",
+      "settings": "default",
+      "n_row": 80,
+      "n_col": 2,
+      "types": {
+        "note": "ID",
+        "grade": "Categorical"
+      },
+      "parsed_dates": [],
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "COMP_REG",
+          "value": 1,
+          "a": 80,
+          "b": 80,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 1,
+          "a": 160,
+          "b": 160,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 1,
+          "a": 160,
+          "b": 160,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": 1,
+          "a": 80,
+          "b": 80,
+          "applicable": true
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        }
+      ],
+      "scores": {
+        "accuracy": null,
+        "completeness": 1,
+        "consistency": 1,
+        "credibility": null,
+        "currentness": null
+      },
+      "overall": 1,
+      "plausibility": null,
+      "missing": {
+        "note": 0,
+        "grade": 0
+      },
+      "n_complete_rows": 80,
+      "duplicates": 0,
+      "outliers": {},
+      "redundant_pairs": 0,
+      "redundant_drop": [],
+      "vif": {},
+      "inflated": [],
+      "distribution": [],
+      "dates": []
+    },
+    "notes/iqr_median": {
+      "case": "notes",
+      "settings": "iqr_median",
+      "n_row": 80,
+      "n_col": 2,
+      "types": {
+        "note": "ID",
+        "grade": "Categorical"
+      },
+      "parsed_dates": [],
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "COMP_REG",
+          "value": 1,
+          "a": 80,
+          "b": 80,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 1,
+          "a": 160,
+          "b": 160,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 1,
+          "a": 160,
+          "b": 160,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": 1,
+          "a": 80,
+          "b": 80,
+          "applicable": true
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        }
+      ],
+      "scores": {
+        "accuracy": null,
+        "completeness": 1,
+        "consistency": 1,
+        "credibility": null,
+        "currentness": null
+      },
+      "overall": 1,
+      "plausibility": null,
+      "missing": {
+        "note": 0,
+        "grade": 0
+      },
+      "n_complete_rows": 80,
+      "duplicates": 0,
+      "outliers": {},
+      "redundant_pairs": 0,
+      "redundant_drop": [],
+      "vif": {},
+      "inflated": [],
+      "distribution": [],
+      "dates": []
+    },
+    "orders/default": {
+      "case": "orders",
+      "settings": "default",
+      "n_row": 303,
+      "n_col": 10,
+      "types": {
+        "order_id": "Text",
+        "customer": "Categorical",
+        "country": "Categorical",
+        "placed": "Date",
+        "shipped": "Date",
+        "quantity": "Numeric",
+        "unit_price": "Numeric",
+        "total": "Numeric",
+        "discount": "Numeric",
+        "postcode": "Text"
+      },
+      "parsed_dates": ["placed", "shipped"],
+      "unparsed": {
+        "placed": 3
+      },
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": 0.91969196919692,
+          "a": 836,
+          "b": 909,
+          "applicable": true
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": 0.994836488812392,
+          "a": 578,
+          "b": 581,
+          "applicable": true
+        },
+        {
+          "code": "COMP_REG",
+          "value": 0.825082508250825,
+          "a": 250,
+          "b": 303,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 0.981518151815182,
+          "a": 2974,
+          "b": 3030,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 0.921617161716172,
+          "a": 1117,
+          "b": 1212,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": 0.755775577557756,
+          "a": 229,
+          "b": 303,
+          "applicable": true
+        },
+        {
+          "code": "RIES_INCO",
+          "value": 0.5,
+          "a": 2,
+          "b": 4,
+          "applicable": true
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": 0.760489510489511,
+          "a": 435,
+          "b": 572,
+          "applicable": true
+        },
+        {
+          "code": "CONS_FORM",
+          "value": 0.937293729372937,
+          "a": 1136,
+          "b": 1212,
+          "applicable": true
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": 0.415841584158416,
+          "a": 126,
+          "b": 303,
+          "applicable": true
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": 0.666666666666667,
+          "a": 2,
+          "b": 3,
+          "applicable": true
+        },
+        {
+          "code": "FREC_ACT",
+          "value": 0.791666666666667,
+          "a": 190,
+          "b": 240,
+          "applicable": true
+        },
+        {
+          "code": "CONV_ACT",
+          "value": 0.59,
+          "a": 177,
+          "b": 300,
+          "applicable": true
+        }
+      ],
+      "scores": {
+        "accuracy": 0.957264229004656,
+        "completeness": 0.909405940594059,
+        "consistency": 0.738389704355051,
+        "credibility": 0.541254125412541,
+        "currentness": 0.690833333333333
+      },
+      "overall": 0.767429466539928,
+      "plausibility": 0.98989048020219,
+      "missing": {
+        "order_id": 0,
+        "customer": 0,
+        "country": 0,
+        "placed": 0,
+        "shipped": 31,
+        "quantity": 25,
+        "unit_price": 0,
+        "total": 0,
+        "discount": 0,
+        "postcode": 0
+      },
+      "n_complete_rows": 247,
+      "duplicates": 3,
+      "outliers": {
+        "quantity": 0,
+        "unit_price": 2,
+        "total": 5,
+        "discount": 5
+      },
+      "redundant_pairs": 3,
+      "redundant_drop": ["discount", "quantity"],
+      "vif": {
+        "quantity": 1.52852279744446,
+        "unit_price": 1.00612687826183,
+        "total": 1712.25811881282,
+        "discount": 1709.87362445199
+      },
+      "inflated": ["total", "discount"],
+      "distribution": [
+        {
+          "column": "quantity",
+          "skewness": -0.0285123155593135,
+          "excess_kurtosis": -1.18498229126878,
+          "shapiro_p": 3.90784175891122e-08
+        },
+        {
+          "column": "unit_price",
+          "skewness": 14.4787362219136,
+          "excess_kurtosis": 219.524605531923,
+          "shapiro_p": 5.48566726589473e-36
+        },
+        {
+          "column": "total",
+          "skewness": 1.45612613486356,
+          "excess_kurtosis": 2.67006778600005,
+          "shapiro_p": 6.79353967221682e-15
+        },
+        {
+          "column": "discount",
+          "skewness": 1.46009592645072,
+          "excess_kurtosis": 2.69499997363634,
+          "shapiro_p": 6.59070617405496e-15
+        }
+      ],
+      "dates": [
+        {
+          "column": "placed",
+          "min": "1950-06-30",
+          "max": "2099-01-01",
+          "n_future": 1
+        },
+        {
+          "column": "shipped",
+          "min": "2025-01-03",
+          "max": "2026-08-26",
+          "n_future": 0
+        }
+      ]
+    },
+    "orders/iqr_median": {
+      "case": "orders",
+      "settings": "iqr_median",
+      "n_row": 303,
+      "n_col": 10,
+      "types": {
+        "order_id": "Text",
+        "customer": "Categorical",
+        "country": "Categorical",
+        "placed": "Date",
+        "shipped": "Date",
+        "quantity": "Numeric",
+        "unit_price": "Numeric",
+        "total": "Numeric",
+        "discount": "Numeric",
+        "postcode": "Text"
+      },
+      "parsed_dates": ["placed", "shipped"],
+      "unparsed": {
+        "placed": 3
+      },
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": 0.91969196919692,
+          "a": 836,
+          "b": 909,
+          "applicable": true
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": 0.994836488812392,
+          "a": 578,
+          "b": 581,
+          "applicable": true
+        },
+        {
+          "code": "COMP_REG",
+          "value": 0.825082508250825,
+          "a": 250,
+          "b": 303,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 0.981518151815182,
+          "a": 2974,
+          "b": 3030,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 0.921617161716172,
+          "a": 1117,
+          "b": 1212,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": 0.755775577557756,
+          "a": 229,
+          "b": 303,
+          "applicable": true
+        },
+        {
+          "code": "RIES_INCO",
+          "value": 0.5,
+          "a": 2,
+          "b": 4,
+          "applicable": true
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": 0.760489510489511,
+          "a": 435,
+          "b": 572,
+          "applicable": true
+        },
+        {
+          "code": "CONS_FORM",
+          "value": 0.937293729372937,
+          "a": 1136,
+          "b": 1212,
+          "applicable": true
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": 0.415841584158416,
+          "a": 126,
+          "b": 303,
+          "applicable": true
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": 0.666666666666667,
+          "a": 2,
+          "b": 3,
+          "applicable": true
+        },
+        {
+          "code": "FREC_ACT",
+          "value": 0.791666666666667,
+          "a": 190,
+          "b": 240,
+          "applicable": true
+        },
+        {
+          "code": "CONV_ACT",
+          "value": 0.59,
+          "a": 177,
+          "b": 300,
+          "applicable": true
+        }
+      ],
+      "scores": {
+        "accuracy": 0.957264229004656,
+        "completeness": 0.909405940594059,
+        "consistency": 0.738389704355051,
+        "credibility": 0.541254125412541,
+        "currentness": 0.690833333333333
+      },
+      "overall": 0.767429466539928,
+      "plausibility": 0.96798652064027,
+      "missing": {
+        "order_id": 0,
+        "customer": 0,
+        "country": 0,
+        "placed": 0,
+        "shipped": 31,
+        "quantity": 25,
+        "unit_price": 0,
+        "total": 0,
+        "discount": 0,
+        "postcode": 0
+      },
+      "n_complete_rows": 247,
+      "duplicates": 3,
+      "outliers": {
+        "quantity": 0,
+        "unit_price": 15,
+        "total": 12,
+        "discount": 11
+      },
+      "redundant_pairs": 1,
+      "redundant_drop": "discount",
+      "vif": {
+        "quantity": 1.52782756226675,
+        "unit_price": 1.00623882507504,
+        "total": 1712.26119136763,
+        "discount": 1709.87701714036
+      },
+      "inflated": ["total", "discount"],
+      "distribution": [
+        {
+          "column": "quantity",
+          "skewness": -0.0285123155593135,
+          "excess_kurtosis": -1.18498229126878,
+          "shapiro_p": 3.90784175891122e-08
+        },
+        {
+          "column": "unit_price",
+          "skewness": 14.4787362219136,
+          "excess_kurtosis": 219.524605531923,
+          "shapiro_p": 5.48566726589473e-36
+        },
+        {
+          "column": "total",
+          "skewness": 1.45612613486356,
+          "excess_kurtosis": 2.67006778600005,
+          "shapiro_p": 6.79353967221682e-15
+        },
+        {
+          "column": "discount",
+          "skewness": 1.46009592645072,
+          "excess_kurtosis": 2.69499997363634,
+          "shapiro_p": 6.59070617405496e-15
+        }
+      ],
+      "dates": [
+        {
+          "column": "placed",
+          "min": "1950-06-30",
+          "max": "2099-01-01",
+          "n_future": 1
+        },
+        {
+          "column": "shipped",
+          "min": "2025-01-03",
+          "max": "2026-08-26",
+          "n_future": 0
+        }
+      ]
+    },
+    "toothgrowth/default": {
+      "case": "toothgrowth",
+      "settings": "default",
+      "n_row": 60,
+      "n_col": 3,
+      "types": {
+        "len": "Numeric",
+        "supp": "Categorical",
+        "dose": "Numeric"
+      },
+      "parsed_dates": [],
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "COMP_REG",
+          "value": 1,
+          "a": 60,
+          "b": 60,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 1,
+          "a": 180,
+          "b": 180,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 1,
+          "a": 60,
+          "b": 60,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": 1,
+          "a": 2,
+          "b": 2,
+          "applicable": true
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": 1,
+          "a": 60,
+          "b": 60,
+          "applicable": true
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        }
+      ],
+      "scores": {
+        "accuracy": null,
+        "completeness": 1,
+        "consistency": 1,
+        "credibility": null,
+        "currentness": null
+      },
+      "overall": 1,
+      "plausibility": 1,
+      "missing": {
+        "len": 0,
+        "supp": 0,
+        "dose": 0
+      },
+      "n_complete_rows": 60,
+      "duplicates": 5,
+      "outliers": {
+        "len": 0,
+        "dose": 0
+      },
+      "redundant_pairs": 1,
+      "redundant_drop": "dose",
+      "vif": {
+        "len": 2.8114628028422,
+        "dose": 2.8114628028422
+      },
+      "inflated": [],
+      "distribution": [
+        {
+          "column": "len",
+          "skewness": -0.142537609988056,
+          "excess_kurtosis": -1.04251436011679,
+          "shapiro_p": 0.109100494688918
+        },
+        {
+          "column": "dose",
+          "skewness": 0.372296611996063,
+          "excess_kurtosis": -1.54958333333333,
+          "shapiro_p": 1.99013234462748e-08
+        }
+      ],
+      "dates": []
+    },
+    "toothgrowth/iqr_median": {
+      "case": "toothgrowth",
+      "settings": "iqr_median",
+      "n_row": 60,
+      "n_col": 3,
+      "types": {
+        "len": "Numeric",
+        "supp": "Categorical",
+        "dose": "Numeric"
+      },
+      "parsed_dates": [],
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "COMP_REG",
+          "value": 1,
+          "a": 60,
+          "b": 60,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 1,
+          "a": 180,
+          "b": 180,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 1,
+          "a": 60,
+          "b": 60,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": 1,
+          "a": 2,
+          "b": 2,
+          "applicable": true
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": 1,
+          "a": 60,
+          "b": 60,
+          "applicable": true
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        }
+      ],
+      "scores": {
+        "accuracy": null,
+        "completeness": 1,
+        "consistency": 1,
+        "credibility": null,
+        "currentness": null
+      },
+      "overall": 1,
+      "plausibility": 1,
+      "missing": {
+        "len": 0,
+        "supp": 0,
+        "dose": 0
+      },
+      "n_complete_rows": 60,
+      "duplicates": 5,
+      "outliers": {
+        "len": 0,
+        "dose": 0
+      },
+      "redundant_pairs": 1,
+      "redundant_drop": "dose",
+      "vif": {
+        "len": 2.8114628028422,
+        "dose": 2.8114628028422
+      },
+      "inflated": [],
+      "distribution": [
+        {
+          "column": "len",
+          "skewness": -0.142537609988056,
+          "excess_kurtosis": -1.04251436011679,
+          "shapiro_p": 0.109100494688918
+        },
+        {
+          "column": "dose",
+          "skewness": 0.372296611996063,
+          "excess_kurtosis": -1.54958333333333,
+          "shapiro_p": 1.99013234462748e-08
+        }
+      ],
+      "dates": []
+    },
+    "visits_dayfirst/default": {
+      "case": "visits_dayfirst",
+      "settings": "default",
+      "n_row": 100,
+      "n_col": 3,
+      "types": {
+        "visit": "Date",
+        "site": "Categorical",
+        "score": "Numeric"
+      },
+      "parsed_dates": "visit",
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "COMP_REG",
+          "value": 1,
+          "a": 100,
+          "b": 100,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 1,
+          "a": 300,
+          "b": 300,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 1,
+          "a": 100,
+          "b": 100,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": 1,
+          "a": 100,
+          "b": 100,
+          "applicable": true
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": 1,
+          "a": 99,
+          "b": 99,
+          "applicable": true
+        },
+        {
+          "code": "CONV_ACT",
+          "value": 0.39,
+          "a": 39,
+          "b": 100,
+          "applicable": true
+        }
+      ],
+      "scores": {
+        "accuracy": null,
+        "completeness": 1,
+        "consistency": 1,
+        "credibility": null,
+        "currentness": 0.695
+      },
+      "overall": 0.898333333333333,
+      "plausibility": 0.99,
+      "missing": {
+        "visit": 0,
+        "site": 0,
+        "score": 0
+      },
+      "n_complete_rows": 100,
+      "duplicates": 0,
+      "outliers": {
+        "score": 1
+      },
+      "redundant_pairs": 0,
+      "redundant_drop": [],
+      "vif": {},
+      "inflated": [],
+      "distribution": [
+        {
+          "column": "score",
+          "skewness": 0.597790152970648,
+          "excess_kurtosis": 1.1043937852233,
+          "shapiro_p": 0.0209543701229686
+        }
+      ],
+      "dates": [
+        {
+          "column": "visit",
+          "min": "2024-02-01",
+          "max": "2024-05-10",
+          "n_future": 0
+        }
+      ]
+    },
+    "visits_dayfirst/iqr_median": {
+      "case": "visits_dayfirst",
+      "settings": "iqr_median",
+      "n_row": 100,
+      "n_col": 3,
+      "types": {
+        "visit": "Date",
+        "site": "Categorical",
+        "score": "Numeric"
+      },
+      "parsed_dates": "visit",
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "COMP_REG",
+          "value": 1,
+          "a": 100,
+          "b": 100,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 1,
+          "a": 300,
+          "b": 300,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 1,
+          "a": 100,
+          "b": 100,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": 1,
+          "a": 100,
+          "b": 100,
+          "applicable": true
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": 1,
+          "a": 99,
+          "b": 99,
+          "applicable": true
+        },
+        {
+          "code": "CONV_ACT",
+          "value": 0.39,
+          "a": 39,
+          "b": 100,
+          "applicable": true
+        }
+      ],
+      "scores": {
+        "accuracy": null,
+        "completeness": 1,
+        "consistency": 1,
+        "credibility": null,
+        "currentness": 0.695
+      },
+      "overall": 0.898333333333333,
+      "plausibility": 0.95,
+      "missing": {
+        "visit": 0,
+        "site": 0,
+        "score": 0
+      },
+      "n_complete_rows": 100,
+      "duplicates": 0,
+      "outliers": {
+        "score": 5
+      },
+      "redundant_pairs": 0,
+      "redundant_drop": [],
+      "vif": {},
+      "inflated": [],
+      "distribution": [
+        {
+          "column": "score",
+          "skewness": 0.597790152970648,
+          "excess_kurtosis": 1.1043937852233,
+          "shapiro_p": 0.0209543701229686
+        }
+      ],
+      "dates": [
+        {
+          "column": "visit",
+          "min": "2024-02-01",
+          "max": "2024-05-10",
+          "n_future": 0
+        }
+      ]
+    },
+    "visits_dotted/default": {
+      "case": "visits_dotted",
+      "settings": "default",
+      "n_row": 100,
+      "n_col": 3,
+      "types": {
+        "visit": "Date",
+        "site": "Categorical",
+        "score": "Numeric"
+      },
+      "parsed_dates": "visit",
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "COMP_REG",
+          "value": 1,
+          "a": 100,
+          "b": 100,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 1,
+          "a": 300,
+          "b": 300,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 1,
+          "a": 100,
+          "b": 100,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": 1,
+          "a": 100,
+          "b": 100,
+          "applicable": true
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": 0.39,
+          "a": 39,
+          "b": 100,
+          "applicable": true
+        }
+      ],
+      "scores": {
+        "accuracy": null,
+        "completeness": 1,
+        "consistency": 1,
+        "credibility": null,
+        "currentness": 0.39
+      },
+      "overall": 0.796666666666667,
+      "plausibility": 0.99,
+      "missing": {
+        "visit": 0,
+        "site": 0,
+        "score": 0
+      },
+      "n_complete_rows": 100,
+      "duplicates": 0,
+      "outliers": {
+        "score": 1
+      },
+      "redundant_pairs": 0,
+      "redundant_drop": [],
+      "vif": {},
+      "inflated": [],
+      "distribution": [
+        {
+          "column": "score",
+          "skewness": 0.597790152970648,
+          "excess_kurtosis": 1.1043937852233,
+          "shapiro_p": 0.0209543701229686
+        }
+      ],
+      "dates": [
+        {
+          "column": "visit",
+          "min": "2024-02-01",
+          "max": "2024-05-10",
+          "n_future": 0
+        }
+      ]
+    },
+    "visits_dotted/iqr_median": {
+      "case": "visits_dotted",
+      "settings": "iqr_median",
+      "n_row": 100,
+      "n_col": 3,
+      "types": {
+        "visit": "Date",
+        "site": "Categorical",
+        "score": "Numeric"
+      },
+      "parsed_dates": "visit",
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "COMP_REG",
+          "value": 1,
+          "a": 100,
+          "b": 100,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 1,
+          "a": 300,
+          "b": 300,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 1,
+          "a": 100,
+          "b": 100,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": 1,
+          "a": 100,
+          "b": 100,
+          "applicable": true
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": 0.39,
+          "a": 39,
+          "b": 100,
+          "applicable": true
+        }
+      ],
+      "scores": {
+        "accuracy": null,
+        "completeness": 1,
+        "consistency": 1,
+        "credibility": null,
+        "currentness": 0.39
+      },
+      "overall": 0.796666666666667,
+      "plausibility": 0.95,
+      "missing": {
+        "visit": 0,
+        "site": 0,
+        "score": 0
+      },
+      "n_complete_rows": 100,
+      "duplicates": 0,
+      "outliers": {
+        "score": 5
+      },
+      "redundant_pairs": 0,
+      "redundant_drop": [],
+      "vif": {},
+      "inflated": [],
+      "distribution": [
+        {
+          "column": "score",
+          "skewness": 0.597790152970648,
+          "excess_kurtosis": 1.1043937852233,
+          "shapiro_p": 0.0209543701229686
+        }
+      ],
+      "dates": [
+        {
+          "column": "visit",
+          "min": "2024-02-01",
+          "max": "2024-05-10",
+          "n_future": 0
+        }
+      ]
+    },
+    "warpbreaks/default": {
+      "case": "warpbreaks",
+      "settings": "default",
+      "n_row": 54,
+      "n_col": 3,
+      "types": {
+        "breaks": "Numeric",
+        "wool": "Categorical",
+        "tension": "Categorical"
+      },
+      "parsed_dates": [],
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "COMP_REG",
+          "value": 1,
+          "a": 54,
+          "b": 54,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 1,
+          "a": 162,
+          "b": 162,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 1,
+          "a": 108,
+          "b": 108,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": 1,
+          "a": 108,
+          "b": 108,
+          "applicable": true
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        }
+      ],
+      "scores": {
+        "accuracy": null,
+        "completeness": 1,
+        "consistency": 1,
+        "credibility": null,
+        "currentness": null
+      },
+      "overall": 1,
+      "plausibility": 0.981481481481482,
+      "missing": {
+        "breaks": 0,
+        "wool": 0,
+        "tension": 0
+      },
+      "n_complete_rows": 54,
+      "duplicates": 5,
+      "outliers": {
+        "breaks": 1
+      },
+      "redundant_pairs": 0,
+      "redundant_drop": [],
+      "vif": {},
+      "inflated": [],
+      "distribution": [
+        {
+          "column": "breaks",
+          "skewness": 1.23679566356682,
+          "excess_kurtosis": 1.33394429474371,
+          "shapiro_p": 0.000158076538298096
+        }
+      ],
+      "dates": []
+    },
+    "warpbreaks/iqr_median": {
+      "case": "warpbreaks",
+      "settings": "iqr_median",
+      "n_row": 54,
+      "n_col": 3,
+      "types": {
+        "breaks": "Numeric",
+        "wool": "Categorical",
+        "tension": "Categorical"
+      },
+      "parsed_dates": [],
+      "unparsed": {},
+      "measures": [
+        {
+          "code": "EXAC_SINT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "EXAC_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RAN_EXAC",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "COMP_REG",
+          "value": 1,
+          "a": 54,
+          "b": 54,
+          "applicable": true
+        },
+        {
+          "code": "COMP_VAL_ESP",
+          "value": 1,
+          "a": 162,
+          "b": 162,
+          "applicable": true
+        },
+        {
+          "code": "COMP_FICH",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FAL_COMP_FICH",
+          "value": 1,
+          "a": 108,
+          "b": 108,
+          "applicable": true
+        },
+        {
+          "code": "INT_REF",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "RIES_INCO",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_SEMAN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONS_FORM",
+          "value": 1,
+          "a": 108,
+          "b": 108,
+          "applicable": true
+        },
+        {
+          "code": "CRED_VAL_DAT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CRED_FUEN",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "FREC_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        },
+        {
+          "code": "CONV_ACT",
+          "value": null,
+          "a": null,
+          "b": null,
+          "applicable": false
+        }
+      ],
+      "scores": {
+        "accuracy": null,
+        "completeness": 1,
+        "consistency": 1,
+        "credibility": null,
+        "currentness": null
+      },
+      "overall": 1,
+      "plausibility": 0.962962962962963,
+      "missing": {
+        "breaks": 0,
+        "wool": 0,
+        "tension": 0
+      },
+      "n_complete_rows": 54,
+      "duplicates": 5,
+      "outliers": {
+        "breaks": 2
+      },
+      "redundant_pairs": 0,
+      "redundant_drop": [],
+      "vif": {},
+      "inflated": [],
+      "distribution": [
+        {
+          "column": "breaks",
+          "skewness": 1.23679566356682,
+          "excess_kurtosis": 1.33394429474371,
+          "shapiro_p": 0.000158076538298096
+        }
+      ],
+      "dates": []
+    }
+  }
+}

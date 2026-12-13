@@ -1,5 +1,21 @@
 # datagrade (development version)
 
+## Bug fixes
+
+* Day-first dates are no longer read as year-first. `as.Date("15/01/2024",
+  "%Y/%m/%d")` is 20 January of the year 15, because `strptime()` reads `%Y`
+  as one to four digits and ignores trailing text; the year-first formats were
+  tried first, so every `dd/mm/yyyy`, `dd-mm-yyyy` and `dd.mm.yyyy` column was
+  parsed into the first century and all of its records counted as stale. A
+  format is now tried only on values with a four-digit year in its place.
+* A date column whose values all differ, such as a daily series, is reported
+  as `"Date"` instead of as an identifier.
+
+## New
+
+* A Python port, `pydatagrade`, lives in `python/` and is checked against this
+  package on shared conformance cases.
+
 * Code and tests follow the rOpenSci goodpractice checks: lines stay within
   80 characters, tests use `expect_identical()` where no tolerance is needed,
   and shared argument documentation is inherited instead of repeated.
