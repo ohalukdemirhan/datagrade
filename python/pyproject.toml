@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pydatagrade"
+dynamic = ["version"]
+description = "Zero-configuration data quality scores for pandas and polars on the ISO/IEC 25012 model"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Omer Haluk Demirhan", email = "hlk01dn@gmail.com" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "pandas>=2.0", "scipy>=1.9"]
+keywords = [
+  "data quality", "data validation", "data profiling", "pandas", "polars",
+  "ISO 25012", "ISO 25024", "data cleaning", "missing values", "outliers", "csv",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Database",
+]
+
+[project.optional-dependencies]
+anomaly = ["scikit-learn>=1.1"]
+excel = ["openpyxl>=3.0"]
+parquet = ["pyarrow>=10"]
+polars = ["polars>=0.20", "pyarrow>=10"]
+test = ["pytest>=7", "polars>=0.20", "pyarrow>=10", "scikit-learn>=1.1"]
+
+[project.scripts]
+datagrade = "datagrade.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ohalukdemirhan/datagrade/tree/main/python"
+Documentation = "https://github.com/ohalukdemirhan/datagrade/tree/main/python#readme"
+Source = "https://github.com/ohalukdemirhan/datagrade"
+Issues = "https://github.com/ohalukdemirhan/datagrade/issues"
+"R package" = "https://ohalukdemirhan.github.io/datagrade/"
+
+[tool.hatch.version]
+path = "src/datagrade/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/datagrade"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

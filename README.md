@@ -42,6 +42,22 @@ The development version is on GitHub:
 remotes::install_github("ohalukdemirhan/datagrade")
 ```
 
+### Python
+
+The same assessment runs on pandas and polars data frames, and gives the same
+numbers as the R package on the same file:
+
+```bash
+pip install pydatagrade
+```
+
+```python
+import datagrade as dg
+report = dg.assess(df)
+```
+
+See [`python/`](python/) for details.
+
 ## Use
 
 ```r
