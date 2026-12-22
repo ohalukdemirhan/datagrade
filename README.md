@@ -1,6 +1,7 @@
 # datagrade
 
 [![CRAN](https://img.shields.io/cran/v/datagrade?style=flat-square&color=2a78d6)](https://CRAN.R-project.org/package=datagrade)
+[![PyPI](https://img.shields.io/pypi/v/pydatagrade?style=flat-square&color=2a78d6&label=PyPI)](https://pypi.org/project/pydatagrade/)
 [![R](https://img.shields.io/badge/R-%E2%89%A5%204.1.0-2a78d6?style=flat-square&logo=r&logoColor=white)](https://www.r-project.org)
 [![model](https://img.shields.io/badge/model-ISO%2FIEC%2025012-1baf7a?style=flat-square)](#the-fifteen-properties)
 [![properties](https://img.shields.io/badge/properties-15%20·%206%20need%20no%20spec-eda100?style=flat-square)](#the-fifteen-properties)
@@ -44,7 +45,8 @@ remotes::install_github("ohalukdemirhan/datagrade")
 
 ### Python
 
-The same assessment runs on pandas and polars data frames, and gives the same
+The same assessment is on [PyPI](https://pypi.org/project/pydatagrade/) as
+`pydatagrade`. It runs on pandas and polars data frames, and gives the same
 numbers as the R package on the same file:
 
 ```bash
