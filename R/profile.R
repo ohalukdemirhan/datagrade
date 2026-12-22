@@ -7,7 +7,8 @@
 #' The uniqueness test is evaluated **before** the storage-type tests. In the
 #' dissertation's pseudocode (Appendix A.3) it came last, which made the `"ID"`
 #' branch unreachable: a character key matched `is.character()` and returned
-#' `"Text"` first.
+#' `"Text"` first. Date columns are the one exception and are recognised first:
+#' a daily series is distinct in every row by construction and is not a key.
 #'
 #' @inheritParams detect_outliers
 #' @param categorical_max Columns with at most this many distinct values are
@@ -30,6 +31,9 @@ detect_data_types <- function(data, categorical_max = 20L) {
     # rnorm() column as a key and then excludes it from the statistics. A
     # numeric column therefore qualifies only when its values are whole
     # numbers, which is what a surrogate key looks like.
+    # A date column is a date even when every value differs: a daily series is
+    # distinct in every row by construction and is not a key.
+    if (is_date_col(column)) return("Date")
     if (n > 1L && length(non_na) == n && length(unique(non_na)) == n) {
       looks_like_key <- if (is.numeric(column)) {
         all(is.finite(non_na)) && all(non_na == trunc(non_na))
@@ -38,7 +42,6 @@ detect_data_types <- function(data, categorical_max = 20L) {
       }
       if (looks_like_key) return("ID")
     }
-    if (is_date_col(column)) return("Date")
     if (is.logical(column)) return("Logical")
     if (is.factor(column)) return("Categorical")
     if (is.numeric(column)) return("Numeric")
@@ -87,12 +90,32 @@ clean_text_columns <- function(data, lowercase = FALSE,
   data
 }
 
+# The shape a value must have before a format is tried on it. strptime() reads
+# "%Y" as one to four digits and ignores trailing text, so on its own
+# as.Date("15/01/2024", "%Y/%m/%d") is year 15, 20 January, and every
+# day-first column was parsed by the year-first format tried before it, with
+# all of its records then counted as centuries old. A four-digit year in the
+# right place, and only a time of day after the date, rules that out.
+date_shapes <- c(
+  "%Y-%m-%d" = "^\\s*[0-9]{4}-[0-9]{1,2}-[0-9]{1,2}([ T].*)?$",
+  "%Y/%m/%d" = "^\\s*[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}([ T].*)?$",
+  "%d/%m/%Y" = "^\\s*[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}([ T].*)?$",
+  "%d-%m-%Y" = "^\\s*[0-9]{1,2}-[0-9]{1,2}-[0-9]{4}([ T].*)?$",
+  "%Y-%m-%d %H:%M:%S" = "^\\s*[0-9]{4}-[0-9]{1,2}-[0-9]{1,2} .*$",
+  "%d.%m.%Y" = "^\\s*[0-9]{1,2}[.][0-9]{1,2}[.][0-9]{4}([ T].*)?$"
+)
+
+as_date_shaped <- function(x, fmt) {
+  out <- suppressWarnings(as.Date(x, format = fmt))
+  out[!grepl(date_shapes[[fmt]], x)] <- NA
+  out
+}
+
 # Character columns that look like dates, parsed before any text normalisation
 # runs. Without this step a CSV never has a Date column at all and the
 # timeliness dimension is silently unmeasurable.
 parse_date_columns <- function(data, min_success = 0.9, sample_n = 5000L) {
-  formats <- c("%Y-%m-%d", "%Y/%m/%d", "%d/%m/%Y", "%d-%m-%Y",
-               "%Y-%m-%d %H:%M:%S", "%d.%m.%Y")
+  formats <- names(date_shapes)
   converted <- character(0)
   unparsed <- list()
   for (col in which_cols(data, is.character)) {
@@ -104,9 +127,9 @@ parse_date_columns <- function(data, min_success = 0.9, sample_n = 5000L) {
     probe <- subsample(x[!is.na(x) & !blank], sample_n)
     if (length(probe) == 0L) next
     for (fmt in formats) {
-      parsed <- suppressWarnings(as.Date(probe, format = fmt))
+      parsed <- as_date_shaped(probe, fmt)
       if (mean(!is.na(parsed)) >= min_success) {
-        as_date <- suppressWarnings(as.Date(x, format = fmt))
+        as_date <- as_date_shaped(x, fmt)
         # A value that was present but does not match the column's format is
         # not missing: it is a format inconsistency. Its rows are kept so the
         # completeness measures count it as present and CONS_FORM against.

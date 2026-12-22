@@ -197,3 +197,27 @@ test_that("blank cells neither block date detection nor count as errors", {
   cols <- r$missing$columns
   expect_identical(cols$n_missing[cols$column == "closed"], 10L)
 })
+
+test_that("day-first dates are not read as year-first", {
+  # as.Date("15/01/2024", "%Y/%m/%d") is 0015-01-20: strptime takes "15" as a
+  # year and ignores the trailing "24". The year-first formats were tried
+  # first, so every day-first column was parsed into the first century and
+  # all of its records counted as stale.
+  days <- as.Date("2026-11-01") + 0:19
+  for (fmt in c("%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y")) {
+    d <- data.frame(id = 1:20, when = format(days, fmt),
+                    stringsAsFactors = FALSE)
+    r <- dg_assess(d, verbose = FALSE)
+    expect_identical(r$dates$min, min(days), label = fmt)
+    expect_identical(nrow(r$unparsed_dates), 0L)
+  }
+  # A two-digit year is not a date in any of the supported formats.
+  d <- data.frame(when = format(days, "%y-%m-%d"), stringsAsFactors = FALSE)
+  expect_identical(dg_assess(d, verbose = FALSE)$parsed_dates, character(0))
+})
+
+test_that("a date column distinct in every row is a date, not a key", {
+  d <- data.frame(day = as.Date("2026-01-01") + 0:29, x = rnorm(30))
+  expect_identical(detect_data_types(d)[["day"]], "Date")
+  expect_identical(dg_assess(d, verbose = FALSE)$identifiers, character(0))
+})
